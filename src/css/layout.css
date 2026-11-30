@@ -64,6 +64,15 @@
   margin: 0 auto;
   min-height: 65vh;
 }
+.cloud-sync-status {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 10px clamp(20px, 3.25vw, 40px);
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
 .page-heading {
   margin: 12px 0 38px;
 }

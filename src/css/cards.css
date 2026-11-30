@@ -112,6 +112,19 @@
 .daesang .award-images {
   height: 280px;
 }
+.gala-page .award-images:has(> a:only-child) {
+  position: relative;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  max-height: 320px;
+}
+.gala-page .daesang .award-images:has(> a:only-child) {
+  max-height: 380px;
+}
+.gala-page .award-images > a:only-child {
+  position: absolute;
+  inset: 0;
+}
 .daesang .card-copy {
   padding: 28px;
 }

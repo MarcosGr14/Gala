@@ -141,7 +141,7 @@ async function start() {
   await db.open();
   if (cloudMode) {
     const status = document.createElement("p");
-    status.className = "small page";
+    status.className = "small cloud-sync-status";
     status.setAttribute("role", "status");
     status.textContent = "Loading cloud archive…";
     document.querySelector("main").before(status);
