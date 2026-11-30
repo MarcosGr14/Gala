@@ -53,7 +53,7 @@ export function autocomplete({
       .filter(
         (item) =>
           !selected.some((s) => key(s) === key(item)) &&
-          (item.name + " " + item.subtitle)
+          [item.name, item.subtitle, ...(Array.isArray(item.searchAliases) ? item.searchAliases : [])].join(" ")
             .toLowerCase()
             .includes(input.value.toLowerCase()),
       )

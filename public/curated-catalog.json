@@ -1,6 +1,12 @@
 {
   "groups": [
     {
+      "id": "group_3888971e-b060-4126-acd7-5ada0c9d4ab4",
+      "name": "SEVENTEEN",
+      "type": "bg",
+      "status": "active"
+    },
+    {
       "id": "group_xdinary_heroes",
       "name": "Xdinary Heroes",
       "type": "band",
@@ -16,6 +22,7 @@
       "id": "group_dxs",
       "name": "DxS",
       "type": "subunit",
+      "parentGroupId": "group_3888971e-b060-4126-acd7-5ada0c9d4ab4",
       "status": "active",
       "description": "SEVENTEEN subunit formed by DK and SEUNGKWAN.",
       "photo": "https://image-cdn-ak.spotifycdn.com/image/ab6761610000e5ebf608d6f6d5c864571148e178"
@@ -49,6 +56,7 @@
       "id": "group_v8",
       "name": "V8",
       "type": "subunit",
+      "parentGroupId": "group_3888971e-b060-4126-acd7-5ada0c9d4ab4",
       "status": "active",
       "description": "SEVENTEEN subunit formed by THE 8 and VERNON.",
       "photo": "https://i.ytimg.com/vi/pBpr9TnhhkE/maxresdefault.jpg"
@@ -1328,6 +1336,26 @@
       "image": "https://occ-0-1110-3934.1.nflxso.net/dnm/api/v6/6AYY37jfdO6hpXcMjf9Yu5cnmO0/AAAABVNsq2UbJv42_JzRcEGX6x7JyTb9hpIhIe4Veg6RBGHxoxeApvf-iSWLHDidUhM4p3BQ3teM60DabvFHdNB3bv19CcyH0xM7j9cO.jpg?r=a5a",
       "videoUrl": "https://www.youtube.com/watch?v=OFE01FTVIEE",
       "website": "https://www.netflix.com/title/82647760",
+      "description": "Na Young-seok and Park Hyun-yong’s Netflix variety series follows Car, the garden, DOWOON, Lee Chae-min and TARZZAN on hikes across South Korea.",
+      "searchAliases": [
+        "Take a Hit",
+        "Na Young-seok",
+        "Na PD",
+        "Nah Yung-suk",
+        "Park Hyun-yong"
+      ]
+    }
+  ],
+  "documentaries": [
+    {
+      "id": "documentary_curated_take_a_hike",
+      "title": "Take a Hike!",
+      "type": "documentary",
+      "dramaId": "drama_curated_take_a_hike",
+      "releaseDate": "2026-08-18",
+      "image": "https://occ-0-1110-3934.1.nflxso.net/dnm/api/v6/6AYY37jfdO6hpXcMjf9Yu5cnmO0/AAAABVNsq2UbJv42_JzRcEGX6x7JyTb9hpIhIe4Veg6RBGHxoxeApvf-iSWLHDidUhM4p3BQ3teM60DabvFHdNB3bv19CcyH0xM7j9cO.jpg?r=a5a",
+      "website": "https://www.netflix.com/title/82647760",
+      "videoUrl": "https://www.youtube.com/watch?v=OFE01FTVIEE",
       "description": "Na Young-seok and Park Hyun-yong’s Netflix variety series follows Car, the garden, DOWOON, Lee Chae-min and TARZZAN on hikes across South Korea.",
       "searchAliases": [
         "Take a Hit",

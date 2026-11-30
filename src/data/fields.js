@@ -42,6 +42,7 @@ export const FORMS = {
     fields: [
       text("name", "Name", true),
       select("type", "Type", ["gg", "bg", "mixed", "band", "subunit"]),
+      ref("parentGroupId", "Parent group (for subunits)", ["group"]),
       url("photo", "Photo URL"),
       range("photoPositionX", "Photo framing · horizontal"),
       range("photoPositionY", "Photo framing · vertical"),
@@ -131,6 +132,7 @@ export const FORMS = {
     table: "documentaries",
     fields: [
       text("title", "Title", true),
+      ref("dramaId", "Linked drama / series", ["drama"]),
       text("type", "Type"),
       artists(),
       ref("groupIds", "Groups", ["group"], true),

@@ -2,10 +2,10 @@ import { DATA_TABLES } from "../data/catalog.js";
 import { generateId } from "../utils/helpers.js";
 import { createIndex, winnerRefs } from "./entityService.js";
 
-const tables = ["groups", "idols", "agencies", "albums", "songs", "musicVideos", "performances", "outfits", "dramas", "memberships"];
+const tables = ["groups", "idols", "agencies", "albums", "songs", "musicVideos", "performances", "outfits", "dramas", "documentaries", "memberships"];
 const key = (value) => String(value || "").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 const videoId = (value) => String(value || "").match(/[?&]v=([\w-]{11})|youtu\.be\/([\w-]{11})/)?.slice(1).find(Boolean);
-const references = new Set(["artistIds", "groupIds", "actorIds", "directorIds", "agencyIds", "songIds", "albumId", "songId", "musicVideoId", "idolId", "groupId"]);
+const references = new Set(["artistIds", "groupIds", "actorIds", "directorIds", "agencyIds", "songIds", "albumId", "songId", "musicVideoId", "idolId", "groupId", "parentGroupId", "dramaId"]);
 
 export async function applyCuratedCatalog(database, additions) {
   return database.transaction("rw", [...DATA_TABLES.map((table) => database.table(table)), database.restorePoints], async () => {
@@ -28,12 +28,13 @@ export async function applyCuratedCatalog(database, additions) {
             if (["musicVideos", "performances"].includes(table) &&
                 videoId(record.videoUrl) && videoId(record.videoUrl) === videoId(row.videoUrl)) return true;
             if (table === "memberships") return row.idolId === remap(record.idolId) && row.groupId === remap(record.groupId);
+            if (table === "documentaries" && record.dramaId && row.dramaId) return row.dramaId === remap(record.dramaId);
             if (name(row) !== name(record)) return false;
             if (table === "songs" || table === "albums") return artistKey(record.artistIds) === artistKey(row.artistIds);
             if (table === "outfits") return record.groupId
               ? row.groupId === remap(record.groupId)
               : row.idolId === remap(record.idolId);
-            return ["groups", "idols", "agencies", "dramas"].includes(table);
+            return ["groups", "idols", "agencies", "dramas", "documentaries"].includes(table);
           });
         if (existing) aliases.set(record.id, existing.id);
         planned.push({ table, record, existing });

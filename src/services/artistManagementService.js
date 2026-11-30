@@ -12,6 +12,7 @@ const tableFor = (type) => {
   return ENTITY_TABLES[type];
 };
 const labels = {
+  groups: "Subunits",
   memberships: "Memberships",
   songs: "Songs",
   albums: "Albums",
@@ -58,6 +59,9 @@ export function collectArtistDependencies(type, id, data) {
   }
   const idsByTable = Object.fromEntries(
     Object.entries(affected).filter(([t]) => !["idols", "groups"].includes(t)),
+  );
+  if (type === "group") idsByTable.groups = new Set(
+    (data.groups || []).filter((group) => group.parentGroupId === id).map((group) => group.id),
   );
   idsByTable.memberships = new Set(
     (data.memberships || [])

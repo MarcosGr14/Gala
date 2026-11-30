@@ -1,4 +1,5 @@
 import { winnerRefs } from "./entityService.js";
+import { ENTITY_TABLES } from "../data/catalog.js";
 
 export function wasMemberDuringSeason(membership, season) {
   const year = Number(typeof season === "object" ? season?.year : season);
@@ -20,10 +21,29 @@ export function wasMemberDuringSeason(membership, season) {
 const unique = (rows) => [
   ...new Map(rows.map((row) => [row.id, row])).values(),
 ];
+
+function creditsSubunit(ref, subunitIds, index) {
+  if (ref.type === "group") return subunitIds.has(ref.id);
+  if (!["song", "album", "musicVideo", "performance", "outfit", "documentary"].includes(ref.type)) return false;
+  const media = index[ENTITY_TABLES[ref.type]]?.get(ref.id);
+  if (!media) return false;
+  const song = index.songs?.get(media.songId);
+  return [media.groupId, ...(media.groupIds || []), ...(media.artistIds || []),
+    ...(song?.groupIds || []), ...(song?.artistIds || [])].some((id) => subunitIds.has(id));
+}
+
 export function entityStatistics(type, id, data, index) {
   const awards = unique(data.awardResults);
+  const linkedDocumentaries = new Set(type === "drama"
+    ? (data.documentaries || []).filter((row) => row.dramaId === id).map((row) => row.id)
+    : []);
+  const linkedDramaId = type === "documentary" ? index.documentaries?.get(id)?.dramaId : null;
   const directEntity = awards.filter((a) =>
-    winnerRefs(a).some((r) => r.id === id && r.type === type),
+    winnerRefs(a).some((r) =>
+      (r.id === id && r.type === type) ||
+      (r.type === "documentary" && linkedDocumentaries.has(r.id)) ||
+      (r.type === "drama" && linkedDramaId && r.id === linkedDramaId),
+    ),
   );
   const mediaAwards = ["idol", "group"].includes(type)
     ? awards.filter((award) =>
@@ -37,7 +57,34 @@ export function entityStatistics(type, id, data, index) {
         }),
       )
     : [];
-  const direct = unique([...directEntity, ...mediaAwards]);
+  const subunitIds = new Set();
+  if (type === "group") {
+    for (const group of index.groups.values()) {
+      const visited = new Set([group.id]);
+      for (let unit = group; unit?.type === "subunit" && unit.parentGroupId;) {
+        if (visited.has(unit.parentGroupId)) break;
+        if (unit.parentGroupId === id) {
+          subunitIds.add(group.id);
+          break;
+        }
+        visited.add(unit.parentGroupId);
+        unit = index.groups.get(unit.parentGroupId);
+      }
+    }
+  }
+  const ownIdsToCredit = type === "group" && index.groups.get(id)?.type === "subunit"
+    ? new Set([id])
+    : null;
+  const unitMediaAwards = ownIdsToCredit
+    ? awards.filter((award) => winnerRefs(award).some((ref) => creditsSubunit(ref, ownIdsToCredit, index)))
+    : [];
+  const ownAwards = unique([...directEntity, ...mediaAwards, ...unitMediaAwards]);
+  const ownIds = new Set(ownAwards.map((award) => award.id));
+  const subunitAwards = subunitIds.size
+    ? awards.filter((award) => !ownIds.has(award.id) &&
+        winnerRefs(award).some((ref) => creditsSubunit(ref, subunitIds, index)))
+    : [];
+  const direct = [...ownAwards, ...subunitAwards];
   const directIds = new Set(direct.map((a) => a.id));
   const memberships =
     type === "group" ? data.memberships.filter((m) => m.groupId === id) : [];
@@ -63,9 +110,6 @@ export function entityStatistics(type, id, data, index) {
       (index.seasons.get(b[0])?.year || 0) -
         (index.seasons.get(a[0])?.year || 0),
   )[0];
-  const bestSeasonRows = best
-    ? legacy.filter((a) => a.seasonId === best[0])
-    : [];
   const nominationMap = new Map();
   for (const nomination of data.nominations || []) {
     if (nomination.entityId !== id || (nomination.entityType && nomination.entityType !== type)) continue;
@@ -83,6 +127,7 @@ export function entityStatistics(type, id, data, index) {
   ).length;
   return {
     direct,
+    subunitAwards,
     associated,
     legacy,
     directWins: direct.length,

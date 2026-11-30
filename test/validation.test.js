@@ -13,6 +13,26 @@ const result = (winners, slot = "") => ({
 });
 const a = { id: "a", type: "idol" },
   b = { id: "b", type: "idol" };
+describe("Group hierarchy and linked documentaries", () => {
+  it("accepts a valid parent and rejects a self-link or indirect cycle", () => {
+    const data = fixture();
+    data.groups.push({ id: "unit", name: "Unit", type: "subunit", parentGroupId: "x" });
+    const index = createIndex(data);
+    expect(() => validateRecord("group", data.groups.at(-1), index)).not.toThrow();
+    expect(() => validateRecord("group", { ...data.groups.at(-1), parentGroupId: "unit" }, index)).toThrow(/hierarchy/);
+    expect(() => validateRecord("group", { ...data.groups[0], type: "subunit", parentGroupId: "unit" }, index)).toThrow(/hierarchy/);
+    expect(() => validateRecord("group", { ...data.groups[0], parentGroupId: "y" }, index)).toThrow(/Only subunits/);
+  });
+  it("lets a linked documentary enter a documentary award", () => {
+    const data = fixture();
+    data.dramas = [{ id: "series", title: "Hike", format: "variety" }];
+    data.documentaries = [{ id: "doc", title: "Hike", dramaId: "series" }];
+    const index = createIndex(data), ref = { id: "doc", type: "documentary" };
+    const category = { ...data.categories[0], winnerType: "documentary", winnerStructure: "single" };
+    expect(() => validateRecord("documentary", data.documentaries[0], index)).not.toThrow();
+    expect(validateAward(result([ref]), category, index)).toEqual([ref]);
+  });
+});
 describe("Winner structures", () => {
   it.each([
     ["single", [a], ""],

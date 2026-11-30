@@ -5,8 +5,8 @@ import { escapeHtml as e } from "../utils/helpers.js";
 const metrics = {
   directWins: "Wins incl. songs & albums",
   directDaesangs: "Daesangs incl. songs & albums",
-  totalLegacyAwards: "Group wins incl. members",
-  allWins: "All wins · incl. group members",
+  totalLegacyAwards: "Group wins incl. members & subunits",
+  allWins: "All wins · incl. members & subunits",
   associatedMemberWins: "Associated member wins",
   associatedDaesangs: "Associated Daesangs",
   legacyDaesangs: "Legacy Daesangs",
@@ -81,8 +81,8 @@ export function renderRecords(data) {
     if (order === "gender") rows.sort((a, b) => String(a.gender || a.type || "other").localeCompare(String(b.gender || b.type || "other")) || a.name.localeCompare(b.name));
     const seasonLabel = seasonId ? ` in ${data.seasons.find((season) => season.id === seasonId)?.year}` : " across all seasons";
     root.querySelector("[data-explainer]").textContent = groupOnly
-      ? `Group records${seasonLabel} include eligible member awards, counted once per result. Ties share a rank.`
-      : `Artist records${seasonLabel} include awards won directly and through their songs or albums. Shared results count once for each winning artist. Ties share a rank.`;
+      ? `Group records${seasonLabel} include eligible member awards and subunit wins, counted once per result. Ties share a rank.`
+      : `Artist records${seasonLabel} include awards won directly and through their songs or albums. Group totals also include subunit wins. Shared results count once for each winning artist. Ties share a rank.`;
     root.querySelector("[data-rankings]").innerHTML = rows.length
       ? rows
           .map(

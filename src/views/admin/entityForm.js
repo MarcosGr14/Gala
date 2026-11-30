@@ -137,7 +137,9 @@ export async function openEntityForm(type, record = null, onSaved = () => {}, de
   if (type === "song") form.append(videoOption);
   for (const field of definition.fields) {
     if (field.types) {
-      const items = pickerItems(field.types, data),
+      const items = pickerItems(field.types, data).filter(
+          (item) => field.key !== "parentGroupId" || item.id !== record?.id,
+        ),
         ids = field.multiple
           ? record?.[field.key] || []
           : [record?.[field.key]];

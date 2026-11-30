@@ -44,6 +44,8 @@ an empty archive. Keep the generated SQL private.
 - Register Award searches categories and winners. Create missing winners inside the dialog without losing the current season/category or selected winners.
 - Song winners must have a release date in the selected gala year or the year before and no wins in earlier galas. Existing winners can be retained when editing their original result.
 - Actors and actresses use artist profiles with acting credits, agency representation, and dedicated award eligibility. Dramas, series and films have separate records with cast, production companies and release details.
+- Use **Linked drama / series** on a documentary to make the original title appear in the Documentary filter as well as its main format. The documentary entry can be selected for **Best Documentary**.
+- To register a subunit, choose **Subunit** in the group form and select its **Parent group**.
 - Paste a photo address into the artist or group form to preview it before saving. Missing or unavailable images receive a monogram.
 - Song forms can search YouTube or import a shared YouTube Music link. MusicBrainz can enrich a matching track with artist, album, release date and cover art; missing albums are created with the song, and the YouTube video is linked in the same save. Drama and actor forms can search TMDB. Imported details can be reviewed before saving; API keys stay in the current browser session and are not included in backups.
 - Categories default to shared winners without a fixed count. Existing category rules can be changed when the recorded winners and nominations still fit the new rules.
@@ -55,7 +57,7 @@ an empty archive. Keep the generated SQL private.
 - Associated group wins count only idol winners with a qualifying membership in that season.
 - Membership intervals overlap the calendar year, with inclusive start/end boundaries. Season data has year precision; the app does not invent award dates.
 - Undated current memberships retain legacy compatibility. Former memberships without an end date are excluded from associations until corrected.
-- Legacy is the union of direct group results and eligible member results, deduplicated by result ID. A mixed result naming a group and its member is counted once.
+- Group totals include awards credited to their subunits, including directly linked music and other works. Legacy also includes eligible member results. Each result counts once per group, even when it names several of its subunits or the group itself.
 - Daesangs use the same direct / associated / union rules.
 - Song or album wins belong directly to the work. Creator credits are displayed as relationships; they do not silently become direct artist wins.
 - maleFemale and userGenderSlots store one result per slot. Pair and multiple structures store one shared result. Slot labels are editable on unused categories.

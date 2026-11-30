@@ -78,6 +78,16 @@ export function validateRecord(type, record, index, strict = true) {
   }
   if (strict && type === "outfit" && !record.idolId && !record.groupId)
     throw new Error("Choose an idol or group for this outfit.");
+  if (type === "group" && record.parentGroupId) {
+    if (record.type !== "subunit")
+      throw new Error("Only subunits can have a parent group.");
+    const visited = new Set([record.id]);
+    for (let parentId = record.parentGroupId; parentId; parentId = index.groups.get(parentId)?.parentGroupId) {
+      if (visited.has(parentId))
+        throw new Error("Choose a parent group outside this subunit's own hierarchy.");
+      visited.add(parentId);
+    }
+  }
   if (
     type === "season" &&
     (!Number.isInteger(record.year) || record.year < 2024 || record.year > 9999)

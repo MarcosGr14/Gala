@@ -34,6 +34,42 @@ describe("Historical memberships", () => {
     ));
 });
 describe("Award result accounting", () => {
+  it("shows a linked documentary win in both title profiles", () => {
+    const data = fixture();
+    data.dramas = [{ id: "show", format: "variety" }];
+    data.documentaries = [{ id: "doc", dramaId: "show" }];
+    data.awardResults.push({
+      id: "nonfiction", seasonId: "s26", categoryId: "c",
+      winnerType: "documentary", winnerIds: ["doc"],
+    });
+    const index = createIndex(data);
+    expect(entityStatistics("drama", "show", data, index).directWins).toBe(1);
+    expect(entityStatistics("documentary", "doc", data, index).directWins).toBe(1);
+  });
+  it("credits subunit results and works once to the parent and keeps the original winners", () => {
+    const data = fixture();
+    data.groups.push(
+      { id: "unit1", type: "subunit", parentGroupId: "x" },
+      { id: "unit2", type: "subunit", parentGroupId: "unit1" },
+    );
+    data.songs = [{ id: "track", artistIds: ["unit2"] }];
+    data.musicVideos = [{ id: "video", songId: "track" }];
+    data.awardResults[1].winnerIds.push("unit1");
+    const shared = {
+      id: "shared", seasonId: "s26", categoryId: "d",
+      winners: [{ id: "unit1", type: "group" }, { id: "unit2", type: "group" }],
+    };
+    data.awardResults.push(shared,
+      { id: "mv", seasonId: "s26", categoryId: "c", winnerType: "musicVideo", winnerIds: ["video"] },
+    );
+    const index = createIndex(data);
+    const parent = entityStatistics("group", "x", data, index);
+    expect(parent).toMatchObject({ directWins: 3, directEntityWins: 1, directDaesangs: 2, totalLegacyAwards: 4 });
+    expect(parent.subunitAwards.map((row) => row.id)).toEqual(["shared", "mv"]);
+    expect(entityStatistics("group", "unit2", data, index).directWins).toBe(2);
+    expect(entityStatistics("group", "y", data, index).directWins).toBe(0);
+    expect(shared.winners.map((winner) => winner.id)).toEqual(["unit1", "unit2"]);
+  });
   it("deduplicates a same-group duo and excludes the former member in 2029", () => {
     const data = fixture(),
       s = entityStatistics("group", "x", data, createIndex(data));
