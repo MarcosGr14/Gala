@@ -1,4 +1,4 @@
-import { db } from "../../data/db.js";
+import { cloudMode, db } from "../../data/db.js";
 import {
   createBackup,
   prepareBackup,
@@ -50,7 +50,9 @@ export async function openBackupPanel() {
             )),
       );
   }
-  content.querySelector("[data-import]").onchange = async (event) => {
+  const fileInput = content.querySelector("[data-import]");
+  if (cloudMode) fileInput.closest("label").remove();
+  else fileInput.onchange = async (event) => {
     const file = event.target.files[0],
       root = content.querySelector("[data-preview]");
     root.innerHTML = "";

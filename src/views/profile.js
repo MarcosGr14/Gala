@@ -18,7 +18,7 @@ import { ENTITY_TABLES } from "../data/catalog.js";
 import { FORMS } from "../data/fields.js";
 import { openEntityForm } from "./admin/entityForm.js";
 import { escapeHtml as e, safeUrl } from "../utils/helpers.js";
-export function renderProfile(type, id, data) {
+export function renderProfile(type, id, data, canEdit = true) {
   const index = createIndex(data),
     entity = resolveFromIndex(type, id, index);
   if (entity.missing)
@@ -129,7 +129,9 @@ export function renderProfile(type, id, data) {
  ${type === "idol" && entity.agencyIds?.length ? '<div class="section-heading"><h2>Representation.</h2></div><div class="entity-grid">' + entity.agencyIds.map((agencyId) => entityCard(resolveFromIndex("agency", agencyId, index))).join("") + '</div>' : ""}
  ${relatedArtists.length ? '<div class="section-heading member-section-heading"><h2>' + (type === "group" ? "Members." : "Groups.") + '</h2>' + (type === "group" ? '<label>Order<select data-member-sort aria-label="Order group members"><option value="name">Name A–Z</option><option value="birth-oldest">Oldest first</option><option value="birth-youngest">Youngest first</option><option value="gender">Gender</option><option value="joined">Start date</option><option value="role">Role</option></select></label>' : "") + '</div><div class="entity-grid" data-related-grid></div><details class="panel"><summary>Membership timeline</summary>' + memberships.map((m) => "<p>" + e(resolveFromIndex(type === "group" ? "idol" : "group", type === "group" ? m.idolId : m.groupId, index).name) + " · " + e(m.startDate || "Start unknown") + " → " + e(m.endDate || (["former", "formerMember"].includes(m.status) ? "End unknown" : "Present")) + " · " + e(m.role || "Member") + "</p>").join("") + "</details>" : ""}
  ${sections}${collaborators.length ? '<div class="section-heading"><h2>Collaborations.</h2></div><div class="entity-grid">' + collaborators.map(entityCard).join("") + "</div>" : ""}`);
-  root.querySelector("[data-edit-profile]").onclick = async () => {
+  const editProfile = root.querySelector("[data-edit-profile]");
+  if (!canEdit) editProfile.remove();
+  else editProfile.onclick = async () => {
     const record = data[ENTITY_TABLES[type]]?.find((row) => row.id === id);
     if (record) await openEntityForm(type, record);
   };

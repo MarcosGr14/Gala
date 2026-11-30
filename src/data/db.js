@@ -4,6 +4,9 @@ import { categoryDefaults } from "./catalog.js";
 import { mergeCuratedCatalog } from "../services/curatedCatalog.js";
 import { mergePublishedCatalogAdditions } from "../services/publishedCatalogAdditions.js";
 
+export const unifiedMode = import.meta.env?.MODE === "unified";
+export const cloudMode = unifiedMode || import.meta.env?.MODE === "cloud";
+
 const schemaV1 = {
   seasons: "id, year",
   categories: "id, tier, winnerType, family",
@@ -165,11 +168,13 @@ export function createDatabase(name = "KPopGalaDatabase") {
     ));
   });
 
+  database.version(8).stores({ syncState: "id" });
+
   // Never make database startup wait on a network request. GitHub Pages may
   // take time to serve the additions file; the app must render with its local
   // archive while that optional merge happens in the background.
   database.on("ready", () => {
-    if (typeof window !== "undefined") setTimeout(() => {
+    if (!cloudMode && typeof window !== "undefined") setTimeout(() => {
       mergePublishedCatalogAdditions(database)
         .then(() => mergeCuratedCatalog(database))
         .then(() => globalThis.window?.dispatchEvent(new Event("catalog-changed")))
@@ -186,7 +191,7 @@ export function createDatabase(name = "KPopGalaDatabase") {
   const openDatabase = database.open.bind(database);
   database.open = function () {
     return openDatabase().then(async () => {
-      await seedDatabase(database);
+      if (!cloudMode) await seedDatabase(database);
       return database;
     });
   };
@@ -194,4 +199,4 @@ export function createDatabase(name = "KPopGalaDatabase") {
   return database;
 }
 
-export const db = createDatabase();
+export const db = createDatabase(cloudMode ? "KPopGalaCloudDatabase" : undefined);

@@ -14,24 +14,26 @@ npm run build
 npm run preview
 ```
 
-## Publish on GitHub Pages
+## Live Gala
 
-This repository is configured for `https://<owner>.github.io/Gala/`. Push to
-`main` (or run the **Deploy to GitHub Pages** workflow manually), then in
-**Settings → Pages** select **GitHub Actions** as the source. The workflow
-builds and publishes the site. A first visit on Pages loads the checked-in
-`public/archive-backup.json` into that browser's local archive; later backups
-remain local to each browser and should be exported before replacing them.
+The [public Gala](https://gala.marcos-gaitan.workers.dev/) reads the latest
+results and catalog from the dedicated `gala-archive` D1 database. Admin opens
+the sign-in form on the same site. The existing GitHub Pages address forwards
+visitors to Cloudflare, preserving links to profiles and editions.
 
-Published entries in `public/curated-catalog.json` are merged into new and
-existing browser archives. This file contains catalog entries and media links,
-so a personal backup is not needed to publish a catalog update.
+Build the live site with `npm run build:unified` and deploy using
+`wrangler.gala-unified.jsonc`. Set the `GALA_ADMIN_DIGEST` Worker secret to the
+lowercase SHA-256 digest of the administrator key. Public requests receive the
+catalog and winners. The full archive, audit history and writes require a
+signed administrator session. The authenticated browser keeps a local cache
+and the Worker retains earlier revisions. Conflicts preserve a local recovery
+copy before loading the cloud version.
 
-When updating the published starting archive, replace both
-`public/archive-backup.json` and `kpop-gala-2026-10-04-merged.json` with the
-new merged export before publishing.
-
-Keep using the same browser and URL (including hostname and port) to access your existing archive. IndexedDB belongs to an origin. Export a backup before switching devices, browsers or URLs.
+The earlier private deployment remains available as a fallback with
+`npm run build:cloud` and `wrangler.gala-cloud.jsonc`. Both Workers bind only
+`gala-archive`. Run the initial migration and use
+`node cloud/prepareSeed.js <backup.json> <new-output.sql>` only when setting up
+an empty archive. Keep the generated SQL private.
 
 ## Using the archive
 

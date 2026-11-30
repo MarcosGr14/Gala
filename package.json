@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:cloud": "vite build --mode cloud --outDir dist-gala-cloud",
+    "build:unified": "vite build --mode unified --outDir dist-gala-unified",
     "preview": "vite preview",
     "test": "vitest run"
   },

@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gala",
+  "main": "./cloud/worker.js",
+  "compatibility_date": "2026-11-29",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": { "GALA_UNIFIED": "true" },
+  "assets": {
+    "directory": "./dist-gala-unified",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "not_found_handling": "single-page-application"
+  },
+  "d1_databases": [{
+    "binding": "GALA_DB",
+    "database_name": "gala-archive",
+    "database_id": "bfb26b9c-86eb-402c-bf6d-011c820d69b4",
+    "migrations_dir": "cloud/migrations"
+  }]
+}

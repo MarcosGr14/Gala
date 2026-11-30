@@ -1,5 +1,7 @@
 node_modules/
 dist/
+dist-gala-cloud/
+dist-gala-unified/
 coverage/
 .env
 .env.*
