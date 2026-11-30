@@ -112,33 +112,48 @@
 .daesang .award-images {
   height: 280px;
 }
-.gala-page .award-images:has(> a:only-child img) {
-  display: block;
+.gala-page .award-card .award-images {
   height: auto;
+  aspect-ratio: 4 / 3;
+  overflow-x: auto;
+  scroll-snap-type: inline proximity;
+  background: #e6ded5;
 }
-.gala-page .award-images > a:only-child {
-  display: block;
+.gala-page .award-images > a {
+  scroll-snap-align: start;
 }
-.gala-page .award-images > a:only-child .photo:has(img) {
-  display: block;
-  height: auto;
+.gala-page .award-images:has(> a:nth-child(4)) > a {
+  flex: 0 0 calc(100% / 3);
 }
-.gala-page .award-images > a:only-child img {
-  display: block;
-  height: auto;
-  aspect-ratio: auto 4 / 3;
+.gala-page .award-images .photo > img {
+  position: absolute;
+  inset: 0;
 }
-.gala-page .award-images:has(> a:nth-child(4)) {
+.gala-page .award-images .photo > .photo-backdrop {
+  object-fit: cover;
+  filter: blur(14px) brightness(.76);
+  transform: scale(1.16);
+}
+.gala-page .award-card .card-copy {
+  box-sizing: border-box;
+  height: 170px;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  height: auto;
-  gap: 2px;
+  grid-template-rows: auto 2.4em minmax(0, 1fr) 1em;
+  gap: 6px;
+  padding: 16px 20px;
 }
-.gala-page .award-images:has(> a:nth-child(4)) .photo {
-  aspect-ratio: 1;
+.gala-page .award-card .card-copy h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.2;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
 }
-.gala-page :is(.card-grid, .two-columns) {
-  align-items: start;
+.gala-page .award-card .award-winners {
+  margin: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
 }
 .daesang .card-copy {
   padding: 28px;

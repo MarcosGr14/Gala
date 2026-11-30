@@ -109,6 +109,10 @@ document.addEventListener(
   "error",
   (event) => {
     if (event.target instanceof HTMLImageElement) {
+      if (event.target.classList.contains("photo-backdrop")) {
+        event.target.remove();
+        return;
+      }
       const parent = event.target.parentElement;
       if (parent?.classList.contains("photo")) {
         const fallback = document.createElement("span");
