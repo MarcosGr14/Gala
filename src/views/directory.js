@@ -13,7 +13,7 @@ export function renderDirectory(type, data) {
   const root = page(
     heading(
       "THE PEOPLE BEHIND THE MUSIC",
-      type === "group" ? "Groups." : type === "drama" ? "Dramas & series." : type === "actors" ? "Actors." : "Artists.",
+      type === "group" ? "Groups." : type === "drama" ? "Dramas, series & variety." : type === "actors" ? "Actors." : "Artists.",
       "Explore the names and stories that make this archive.",
     ) +
       `<div class="toolbar directory-filters"><label class="search-label">Search the archive<input data-search type="search" placeholder="Find a name, group, or detail…" aria-label="Search ${type === "group" ? "groups" : type === "drama" ? "dramas" : type === "actors" ? "actors" : "artists"}"></label><label>${type === "group" ? "Group type" : type === "drama" ? "Format" : type === "actors" ? "Role" : "Gender"}<select data-kind-filter><option value="">All</option>${type === "group" ? '<option value="bg">Boy group</option><option value="gg">Girl group</option><option value="mixed">Mixed group</option><option value="band">Band</option><option value="subunit">Subunit</option>' : type === "drama" ? '<option value="drama">Drama</option><option value="series">Series</option><option value="film">Film</option><option value="variety">Variety</option><option value="web series">Web series</option>' : type === "actors" ? '<option value="actor">Actor</option><option value="actress">Actress</option>' : '<option value="female">Female</option><option value="male">Male</option><option value="other">Other / unspecified</option>'}</select></label><label>Sort<select data-sort><option value="name">Name A–Z</option><option value="name-desc">Name Z–A</option>${type === "group" ? '<option value="gender">Gender, then name</option><option value="oldest">Oldest debut</option><option value="newest">Newest debut</option><option value="type">Group type</option>' : type === "actors" || type === "idol" ? '<option value="birth-oldest">Oldest first</option><option value="birth-youngest">Youngest first</option>' : type === "drama" ? '<option value="oldest">Earliest release</option><option value="newest">Latest release</option>' : '<option value="gender">Gender</option><option value="oldest">Oldest debut</option><option value="newest">Newest debut</option>'}</select></label><span class="small" data-count></span></div><div class="entity-grid" data-results></div>`,
@@ -39,6 +39,7 @@ export function renderDirectory(type, data) {
           record?.realName,
           record?.nationality,
           record?.description,
+          ...(Array.isArray(record?.searchAliases) ? record.searchAliases : []),
           record?.roles,
           record?.type,
           record?.format,

@@ -5,7 +5,8 @@ import {
   ENTITY_TABLES,
   categoryDefaults,
 } from "../data/catalog.js";
-import { createIndex, loadSnapshot } from "./entityService.js";
+import { createIndex, loadSnapshot, winnerRefs } from "./entityService.js";
+import { validateAward } from "./awardValidation.js";
 import { generateId, safeUrl } from "../utils/helpers.js";
 export function auditEntry(action, type, id, before = null, after = null) {
   return {
@@ -160,13 +161,34 @@ export async function saveRecord(type, input, database = db) {
       validateRecord(type, record, index);
       const categoryRulesChanged = type === "category" && before && (
         ["winnerType", "winnerStructure", "winnerPersonType", "genderRestriction"].some(
-          (key) => JSON.stringify(record[key]) !== JSON.stringify(before[key]),
+          (key) => (record[key] || "") !== (before[key] || ""),
         ) || ((record.winnerStructure === "userGenderSlots" || before.winnerStructure === "userGenderSlots") &&
           JSON.stringify(record.userSlots || []) !== JSON.stringify(before.userSlots || []))
       );
       if (categoryRulesChanged) {
-        if (data.awardResults.some((award) => award.categoryId === record.id))
-          throw new Error("Categories with award history cannot change winner rules. Create a new category instead.");
+        const candidate = { ...record, active: true, archivedAt: null };
+        // Historical eligibility is evaluated only for rules that changed.
+        for (const key of ["winnerPersonType", "genderRestriction"]) {
+          if ((before[key] || "") === (record[key] || "")) candidate[key] = "";
+        }
+        const historyIndex = { ...index, categories: new Map(index.categories).set(record.id, candidate) };
+        for (const table of Object.values(ENTITY_TABLES)) {
+          historyIndex[table] = new Map([...index[table]].map(([id, row]) => [id, { ...row, active: true, archivedAt: null }]));
+        }
+        try {
+          for (const award of data.awardResults.filter((row) => row.categoryId === record.id)) {
+            // A legacy record may already have shared winners under a single
+            // rule. Preserve that history when editing an unrelated rule.
+            const shape = before.winnerStructure === "single" && record.winnerStructure === "single" && winnerRefs(award).length > 1
+              ? { ...candidate, winnerStructure: "multiple" }
+              : candidate;
+            validateAward(award, shape, historyIndex);
+          }
+          for (const nomination of data.nominations.filter((row) => row.categoryId === record.id))
+            validateRecord("nomination", nomination, historyIndex);
+        } catch (error) {
+          throw new Error("These winner rules conflict with a recorded award or nomination. " + error.message);
+        }
         const restorePoint = {
           id: generateId("restore"),
           createdAt: new Date().toISOString(),

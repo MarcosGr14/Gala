@@ -183,7 +183,7 @@ export const FORMS = {
       select("tier", "Tier", ["regular", "daesang"]),
       text("family", "Family", true),
       select("winnerType", "Winner type", WINNER_TYPES),
-      select("winnerStructure", "Winner structure", STRUCTURES),
+      select("winnerStructure", "Winner structure", ["multiple", ...STRUCTURES.filter((structure) => structure !== "multiple")]),
       select("genderRestriction", "Gender restriction", ["", "male", "female"]),
       { key: "sortOrder", label: "Display order", type: "number" },
       text("userSlots", "User slots (comma separated)"),

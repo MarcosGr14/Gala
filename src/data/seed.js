@@ -65,7 +65,7 @@ const specs = [
   ["Best Drama Screenplay", "idol", "ACTING", "cat_best_drama_screenplay"],
 ];
 export const initialCategories = specs.map(
-  ([name, winnerType, family, id, winnerStructure = "single"], i) =>
+  ([name, winnerType, family, id, winnerStructure = "multiple"], i) =>
     categoryDefaults(
       {
         id: id || "cat_" + name.toLowerCase().replaceAll(/[^a-z0-9]+/g, "_"),

@@ -52,6 +52,7 @@ export function categoryDefaults(category, index = 0) {
   return {
     description: "",
     genderRestriction: "",
+    winnerStructure: "multiple",
     sortOrder: index,
     active: true,
     createdAt: null,

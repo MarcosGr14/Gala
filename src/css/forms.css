@@ -29,6 +29,15 @@ input::placeholder {
   color: #837c74;
   font-weight: 400;
 }
+.photo-link-field {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 6px;
+}
+.photo-link-field label {
+  width: 100%;
+}
 .toolbar {
   display: flex;
   align-items: flex-end;

@@ -352,6 +352,27 @@ describe("Version 1 upgrade", () => {
 });
 
 describe("Editing existing categories", () => {
+  it("expands a category to shared winners without rewriting previous awards", async () => {
+    const category = await database.categories.get("cat_reg_male_vocal");
+    await saveRecord("category", { ...category, winnerStructure: "single" }, database);
+    const first = await artist();
+    const second = await saveRecord("idol", { stageName: "Second vocalist", gender: "male" }, database);
+    const result = await saveAward({
+      seasonId: "season_2024",
+      categoryId: category.id,
+      winners: [{ id: first.id, type: "idol" }],
+    }, database);
+    await saveRecord("category", { ...category, winnerStructure: "multiple" }, database);
+    expect(await database.awardResults.get(result.id)).toEqual(result);
+    const next = await saveAward({
+      seasonId: "season_2025",
+      categoryId: category.id,
+      winners: [first, second].map(({ id }) => ({ id, type: "idol" })),
+    }, database);
+    expect(next.winnerIds).toEqual([first.id, second.id]);
+    await expect(saveRecord("category", { ...category, winnerStructure: "single" }, database))
+      .rejects.toThrow(/winner rules/);
+  });
   it("allows display changes without changing the rules of recorded awards", async () => {
     const idol = await artist();
     await saveAward({seasonId:"season_2024",categoryId:"cat_reg_male_vocal",winners:[{id:idol.id,type:"idol"}]},database);

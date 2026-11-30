@@ -14,7 +14,7 @@ export function empty(
 ) {
   return `<div class="empty"><span class="empty-star" aria-hidden="true">✦</span><h3>${e(title)}</h3><p>${e(detail)}</p><a class="text-link" href="#admin">Open Admin ↗</a></div>`;
 }
-export function photo(entity, className = "", { eager = false, priority = false, fit = "cover" } = {}) {
+export function photo(entity, className = "", { eager = false, priority = false, fit = entity.photoFit || "cover" } = {}) {
   const src = safeUrl(entity.image);
   const axis = (value) =>
     value === "" || value === null || value === undefined || !Number.isFinite(Number(value))
@@ -37,7 +37,7 @@ export function categoryHref(category) {
 export function entityCard(entity, options = {}) {
   return `<a class="entity-card" href="${entityHref(entity)}">${photo(entity, "", options)}<div class="card-copy"><span class="eyebrow">${e(entity.subtitle)}</span><h3>${e(entity.name)}</h3><span class="text-link">Explore archive ↗</span></div></a>`;
 }
-export function awardCard(award, { imageFit = "cover" } = {}) {
+export function awardCard(award, { imageFit } = {}) {
   const isDaesang = award.tier === "daesang";
   return `<article class="award-card ${isDaesang ? "daesang" : ""}"><div class="award-images">${award.winners.map((w) => '<a href="' + entityHref(w) + '">' + photo(w, "", { fit: imageFit }) + "</a>").join("")}</div><div class="card-copy"><div class="split"><a class="badge category-award-link" href="${categoryHref(award.category)}">${isDaesang ? "✦ DAESANG" : e(award.category.family)}</a><span class="small">${e(award.year)}</span></div><h3><a class="category-award-title" href="${categoryHref(award.category)}">${e(award.categoryName)}</a></h3><p>${award.winners.map((w) => '<a href="' + entityHref(w) + '">' + e(w.name) + "</a>").join(" & ")}</p>${award.slot ? '<span class="small">' + e(award.slot) + "</span>" : ""}</div></article>`;
 }

@@ -44,9 +44,9 @@ an empty archive. Keep the generated SQL private.
 - Register Award searches categories and winners. Create missing winners inside the dialog without losing the current season/category or selected winners.
 - Song winners must have a release date in the selected gala year or the year before and no wins in earlier galas. Existing winners can be retained when editing their original result.
 - Actors and actresses use artist profiles with acting credits, agency representation, and dedicated award eligibility. Dramas, series and films have separate records with cast, production companies and release details.
-- Add photos through the image URL fields. Missing or unavailable images receive a monogram, not a broken image.
+- Paste a photo address into the artist or group form to preview it before saving. Missing or unavailable images receive a monogram.
 - Song forms can search YouTube or import a shared YouTube Music link. MusicBrainz can enrich a matching track with artist, album, release date and cover art; missing albums are created with the song, and the YouTube video is linked in the same save. Drama and actor forms can search TMDB. Imported details can be reviewed before saving; API keys stay in the current browser session and are not included in backups.
-- Category rules can be configured before use. Structural rule changes on categories with results require a new category, preserving existing history.
+- Categories default to shared winners without a fixed count. Existing category rules can be changed when the recorded winners and nominations still fit the new rules.
 
 ## Counting rules
 

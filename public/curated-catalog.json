@@ -17,7 +17,8 @@
       "name": "DxS",
       "type": "subunit",
       "status": "active",
-      "description": "SEVENTEEN subunit formed by DK and SEUNGKWAN."
+      "description": "SEVENTEEN subunit formed by DK and SEUNGKWAN.",
+      "photo": "https://image-cdn-ak.spotifycdn.com/image/ab6761610000e5ebf608d6f6d5c864571148e178"
     },
     {
       "id": "group_lngshot",
@@ -29,7 +30,8 @@
       "id": "group_aespa",
       "name": "aespa",
       "type": "gg",
-      "status": "active"
+      "status": "active",
+      "photo": "https://image-cdn-ak.spotifycdn.com/image/ab6761610000e5eb91e32e2cd7196e8cdb14c232"
     },
     {
       "id": "group_treasure",
@@ -48,7 +50,8 @@
       "name": "V8",
       "type": "subunit",
       "status": "active",
-      "description": "SEVENTEEN subunit formed by THE 8 and VERNON."
+      "description": "SEVENTEEN subunit formed by THE 8 and VERNON.",
+      "photo": "https://i.ytimg.com/vi/pBpr9TnhhkE/maxresdefault.jpg"
     },
     {
       "id": "group_idle",
@@ -85,6 +88,16 @@
       "name": "KiiiKiii",
       "type": "gg",
       "status": "active"
+    },
+    {
+      "id": "group_3ed71665-58f0-4950-86dd-e9d6e0df43c7",
+      "name": "TWICE",
+      "type": "gg"
+    },
+    {
+      "id": "group_girlset_20261012",
+      "name": "GIRLSET",
+      "type": "gg"
     }
   ],
   "idols": [
@@ -290,7 +303,7 @@
       ],
       "releaseDate": "2025-10-13",
       "albumType": "album",
-      "coverImage": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02ee26bd5ae483fc54e6ef9e74",
+      "coverImage": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273ee26bd5ae483fc54e6ef9e74",
       "spotifyUrl": "https://open.spotify.com/album/42URGYboRJEQPwXj7wlsoB",
       "videoUrl": "https://www.youtube.com/watch?v=EmeW6li6bbo"
     },
@@ -302,9 +315,10 @@
       ],
       "releaseDate": "2026-04-17",
       "albumType": "mini",
-      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0211461673388e8f21f4fdc67b",
+      "coverImage": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b27311461673388e8f21f4fdc67b",
       "spotifyUrl": "https://open.spotify.com/album/4ZkG5DPuj47UvzoZ2bAVOU",
-      "videoUrl": "https://www.youtube.com/watch?v=ZeNOs_7kqaw"
+      "videoUrl": "https://www.youtube.com/watch?v=ZeNOs_7kqaw",
+      "description": "Xdinary Heroes’ eighth mini album. Lead single: Voyager."
     },
     {
       "id": "album_curated_ride",
@@ -314,7 +328,7 @@
       ],
       "releaseDate": "2026-06-22",
       "albumType": "single",
-      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0237914cfc529f347fc4ddd593",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b27337914cfc529f347fc4ddd593",
       "spotifyUrl": "https://open.spotify.com/album/7BUNjTAZNdAbZ3GEhv7F25"
     },
     {
@@ -325,7 +339,7 @@
       ],
       "releaseDate": "2026-01-12",
       "albumType": "mini",
-      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e022586dbb6f291f18a17a9c07a",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b2732586dbb6f291f18a17a9c07a",
       "spotifyUrl": "https://open.spotify.com/album/3y4DPsgAsvEMFLrm4yHmG7"
     },
     {
@@ -341,7 +355,7 @@
       ],
       "releaseDate": "2026-03-06",
       "albumType": "compilation",
-      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e023745e2d4fd21e243eca7d36c",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b2733745e2d4fd21e243eca7d36c",
       "spotifyUrl": "https://open.spotify.com/album/67ieVVFQxypYAvx3FirGoG"
     },
     {
@@ -352,7 +366,7 @@
       ],
       "releaseDate": "2026-01-13",
       "albumType": "mini",
-      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e029ae175cd44e09688bb7c0f4f",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b2739ae175cd44e09688bb7c0f4f",
       "spotifyUrl": "https://open.spotify.com/album/6M05ADW4mz2x07jIpIzCXR"
     },
     {
@@ -363,7 +377,7 @@
       ],
       "releaseDate": "2025-10-24",
       "albumType": "mini",
-      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e028eb9adaf5d3b8120a22d6d56",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b2738eb9adaf5d3b8120a22d6d56",
       "spotifyUrl": "https://open.spotify.com/album/04WcDHoLelHf9ajNp6HXkD"
     },
     {
@@ -374,7 +388,7 @@
       ],
       "releaseDate": "2026-05-29",
       "albumType": "album",
-      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0253ca3f7b64b26001a22ea1c3",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b27353ca3f7b64b26001a22ea1c3",
       "spotifyUrl": "https://open.spotify.com/album/2233LC6uuoi67lGcO2OaBm"
     },
     {
@@ -385,7 +399,7 @@
       ],
       "releaseDate": "2026-07-24",
       "albumType": "mini",
-      "coverImage": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02304c46fde5f5244a66f7317b",
+      "coverImage": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273304c46fde5f5244a66f7317b",
       "spotifyUrl": "https://open.spotify.com/album/5pwhf4kv2qX10i6k2uJsFp"
     },
     {
@@ -396,7 +410,7 @@
       ],
       "releaseDate": "2026-06-01",
       "albumType": "mini",
-      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e024bfa7f88b274b4e53caba279",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b2734bfa7f88b274b4e53caba279",
       "spotifyUrl": "https://open.spotify.com/album/1IinX64nobDfparPym8DlR"
     },
     {
@@ -407,7 +421,7 @@
       ],
       "releaseDate": "2026-06-26",
       "albumType": "mini",
-      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e027e77585ffef632e51313b3e0",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b2737e77585ffef632e51313b3e0",
       "spotifyUrl": "https://open.spotify.com/album/6Eg6B1mgGj2dGLBajzsVpV"
     },
     {
@@ -418,7 +432,7 @@
       ],
       "releaseDate": "2026-06-29",
       "albumType": "mini",
-      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02b6e41dbf924b820c20644bf2",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b273b6e41dbf924b820c20644bf2",
       "spotifyUrl": "https://open.spotify.com/album/5HQrHtpGthJMePFhXT3jKS"
     },
     {
@@ -429,7 +443,7 @@
       ],
       "releaseDate": "2026-07-06",
       "albumType": "mini",
-      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02068f50412a462f651a95dbcb",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b273068f50412a462f651a95dbcb",
       "spotifyUrl": "https://open.spotify.com/album/6zmBnUxSBXV1d0xNnxtgTp"
     },
     {
@@ -440,7 +454,7 @@
       ],
       "releaseDate": "2026-07-25",
       "albumType": "single",
-      "coverImage": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02256814c4f9a5e7005e910901",
+      "coverImage": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273256814c4f9a5e7005e910901",
       "spotifyUrl": "https://open.spotify.com/album/6OHUIjVYP12r5212ioJtRI"
     },
     {
@@ -451,7 +465,7 @@
       ],
       "releaseDate": "2025-01-17",
       "albumType": "mini",
-      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0202a21855a4d35f53f8869842",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b27302a21855a4d35f53f8869842",
       "spotifyUrl": "https://open.spotify.com/album/2haRGdLvimDfNlDBW1LAt1"
     },
     {
@@ -462,7 +476,7 @@
       ],
       "releaseDate": "2026-01-23",
       "albumType": "album",
-      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0224272a7f97cf5b5f8fcb60e0",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b27324272a7f97cf5b5f8fcb60e0",
       "spotifyUrl": "https://open.spotify.com/album/22KDw9pbkC6MYgJ8hIBSSw"
     },
     {
@@ -473,7 +487,7 @@
       ],
       "releaseDate": "2026-04-06",
       "albumType": "mini",
-      "coverImage": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e023618bfb6c692f98762b0b8ae",
+      "coverImage": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b2733618bfb6c692f98762b0b8ae",
       "spotifyUrl": "https://open.spotify.com/album/1EEdwHORT4MXfYmQ6RvJxa"
     },
     {
@@ -484,7 +498,7 @@
       ],
       "releaseDate": "2026-07-08",
       "albumType": "single",
-      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0277d32118586f2e1053262fce",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b27377d32118586f2e1053262fce",
       "spotifyUrl": "https://open.spotify.com/album/5fooRwtJmNvt64WhLN5Chy"
     },
     {
@@ -495,7 +509,7 @@
       ],
       "releaseDate": "2026-08-10",
       "albumType": "mini",
-      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e022e6090052314604f93f1ebe4",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b2732e6090052314604f93f1ebe4",
       "spotifyUrl": "https://open.spotify.com/album/6RrIZArw9cEz8gbpiylYFz"
     },
     {
@@ -506,7 +520,7 @@
       ],
       "releaseDate": "2026-04-25",
       "albumType": "single",
-      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e026717b0ce699044787c5d6ff3",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b2736717b0ce699044787c5d6ff3",
       "spotifyUrl": "https://open.spotify.com/album/4gfK22mKqaAaF3map8MvnM"
     },
     {
@@ -517,7 +531,7 @@
       ],
       "releaseDate": "2026-09-07",
       "albumType": "mini",
-      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0274d28174d1da1e29394b85a1",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b27374d28174d1da1e29394b85a1",
       "spotifyUrl": "https://open.spotify.com/album/5hYH4zxmh1ePXZaxFyj9wB"
     },
     {
@@ -528,8 +542,32 @@
       ],
       "releaseDate": "2026-03-04",
       "albumType": "album",
-      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02581f90eb883308fbbdc3eab7",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b273581f90eb883308fbbdc3eab7",
       "spotifyUrl": "https://open.spotify.com/album/4b2SRu119PeGbPd4LEC0fs"
+    },
+    {
+      "id": "album_curated_this_is_for_twice",
+      "title": "THIS IS FOR",
+      "artistIds": [
+        "group_3ed71665-58f0-4950-86dd-e9d6e0df43c7"
+      ],
+      "releaseDate": "2025-07-11",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b273393ae2f0bd79be4d87335d0a",
+      "spotifyUrl": "https://open.spotify.com/album/3SCPPs1g96FQ8mKGPylpUJ",
+      "description": "TWICE’s fourth studio album, featuring MARS.",
+      "albumType": "album"
+    },
+    {
+      "id": "album_curated_chat_girlset",
+      "title": "CHAT",
+      "artistIds": [
+        "group_girlset_20261012"
+      ],
+      "releaseDate": "2026-07-17",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b27338a687567a763db543ff50d1",
+      "spotifyUrl": "https://open.spotify.com/album/0PclhANYWtETZ53KYoEGo0",
+      "description": "Digital single by GIRLSET.",
+      "albumType": "single"
     }
   ],
   "songs": [
@@ -541,7 +579,7 @@
       ],
       "albumId": "album_curated_dead",
       "releaseDate": "2026-04-17",
-      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0211461673388e8f21f4fdc67b",
+      "coverImage": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b27311461673388e8f21f4fdc67b",
       "spotifyUrl": "https://open.spotify.com/track/4dUpvz6olaLXl3YIV3U6Kn",
       "description": "Lead single from DEAD AND.",
       "isBside": false,
@@ -562,7 +600,7 @@
       ],
       "albumId": "album_curated_ride",
       "releaseDate": "2026-06-22",
-      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0237914cfc529f347fc4ddd593",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b27337914cfc529f347fc4ddd593",
       "spotifyUrl": "https://open.spotify.com/track/2KQIWXg1oWdkbE04CqcE4E",
       "description": "EVAN’s debut single.",
       "isBside": false,
@@ -577,7 +615,7 @@
       ],
       "albumId": "album_curated_blue",
       "releaseDate": "2025-10-13",
-      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02ee26bd5ae483fc54e6ef9e74",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b273ee26bd5ae483fc54e6ef9e74",
       "spotifyUrl": "https://open.spotify.com/track/4i0HNuFEH6P6K4UnsY5uUh",
       "description": "Title track from NMIXX’s first full album.",
       "isBside": false,
@@ -598,7 +636,7 @@
       ],
       "albumId": "album_curated_serenade",
       "releaseDate": "2026-01-12",
-      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e022586dbb6f291f18a17a9c07a",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b2732586dbb6f291f18a17a9c07a",
       "spotifyUrl": "https://open.spotify.com/track/7KOijaSUhe0dyiKNZLsl8X",
       "description": "Lead single by the SEVENTEEN subunit of DK and SEUNGKWAN.",
       "isBside": false,
@@ -624,7 +662,7 @@
       ],
       "albumId": "album_curated_ssak",
       "releaseDate": "2026-03-06",
-      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e023745e2d4fd21e243eca7d36c",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b2733745e2d4fd21e243eca7d36c",
       "spotifyUrl": "https://open.spotify.com/track/0FOReGSXypVBP1q3CLEbfN",
       "description": "Show Me The Money 12 song mission. Produced by GRAY, featuring Loco.",
       "isBside": false,
@@ -639,7 +677,7 @@
       ],
       "albumId": "album_curated_blue",
       "releaseDate": "2025-10-13",
-      "coverImage": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02ee26bd5ae483fc54e6ef9e74",
+      "coverImage": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b273ee26bd5ae483fc54e6ef9e74",
       "spotifyUrl": "https://open.spotify.com/track/0mPYjKXaHYMPhtq0hCIkgn",
       "description": "B-side from Blue Valentine.",
       "isBside": true,
@@ -660,7 +698,7 @@
       ],
       "albumId": "album_curated_shot",
       "releaseDate": "2026-01-13",
-      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e029ae175cd44e09688bb7c0f4f",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b2739ae175cd44e09688bb7c0f4f",
       "spotifyUrl": "https://open.spotify.com/track/37xebnhvUyM8VyyDDeo65d",
       "description": "Closing track from the debut EP SHOT CALLERS.",
       "isBside": true,
@@ -681,7 +719,7 @@
       ],
       "albumId": "album_curated_lxve",
       "releaseDate": "2025-10-24",
-      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e028eb9adaf5d3b8120a22d6d56",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b2738eb9adaf5d3b8120a22d6d56",
       "spotifyUrl": "https://open.spotify.com/track/5TCoMwP1pPB9BSRIw86IvX",
       "description": "Opening track from LXVE to DEATH.",
       "isBside": true,
@@ -696,7 +734,7 @@
       ],
       "albumId": "album_curated_lemon",
       "releaseDate": "2026-05-29",
-      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0253ca3f7b64b26001a22ea1c3",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b27353ca3f7b64b26001a22ea1c3",
       "spotifyUrl": "https://open.spotify.com/track/2oR7jPvWPC08Su4KYmKR3O",
       "description": "",
       "isBside": false,
@@ -711,7 +749,7 @@
       ],
       "albumId": "album_curated_kiss",
       "releaseDate": "2026-07-24",
-      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02304c46fde5f5244a66f7317b",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b273304c46fde5f5244a66f7317b",
       "spotifyUrl": "https://open.spotify.com/track/3Fse9qXqMNey4TL5mLy8IF",
       "description": "",
       "isBside": false,
@@ -726,7 +764,7 @@
       ],
       "albumId": "album_curated_wav",
       "releaseDate": "2026-06-01",
-      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e024bfa7f88b274b4e53caba279",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b2734bfa7f88b274b4e53caba279",
       "spotifyUrl": "https://open.spotify.com/track/3IWNxztdd0eOeB2Zsslqa3",
       "description": "",
       "isBside": false,
@@ -741,7 +779,7 @@
       ],
       "albumId": "album_curated_golden",
       "releaseDate": "2026-06-26",
-      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e027e77585ffef632e51313b3e0",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b2737e77585ffef632e51313b3e0",
       "spotifyUrl": "https://open.spotify.com/track/55UDXtbNJBAdTdUdbRu8T3",
       "description": "",
       "isBside": false,
@@ -756,7 +794,7 @@
       ],
       "albumId": "album_curated_v8",
       "releaseDate": "2026-06-29",
-      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02b6e41dbf924b820c20644bf2",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b273b6e41dbf924b820c20644bf2",
       "spotifyUrl": "https://open.spotify.com/track/1uDVTuH0e2XaMPsX3yox1T",
       "description": "",
       "isBside": false,
@@ -771,7 +809,7 @@
       ],
       "albumId": "album_curated_made",
       "releaseDate": "2026-07-06",
-      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02068f50412a462f651a95dbcb",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b273068f50412a462f651a95dbcb",
       "spotifyUrl": "https://open.spotify.com/track/1wE6dqzjRFAxAV0rCnEpa5",
       "description": "",
       "isBside": false,
@@ -786,7 +824,7 @@
       ],
       "albumId": "album_curated_deep",
       "releaseDate": "2026-07-25",
-      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02256814c4f9a5e7005e910901",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b273256814c4f9a5e7005e910901",
       "spotifyUrl": "https://open.spotify.com/track/2BWqnsiMhGNpNa9NGLv9VC",
       "description": "Debut single by Alice Syndrome.",
       "isBside": false,
@@ -801,7 +839,7 @@
       ],
       "albumId": "album_curated_bloom",
       "releaseDate": "2025-01-17",
-      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0202a21855a4d35f53f8869842",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b27302a21855a4d35f53f8869842",
       "spotifyUrl": "https://open.spotify.com/track/0ho6WKE45zywTVph0deBpq",
       "description": "Bonus track on I Did: Bloom (Deluxe).",
       "isBside": true,
@@ -816,7 +854,7 @@
       ],
       "albumId": "album_curated_core",
       "releaseDate": "2026-01-23",
-      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0224272a7f97cf5b5f8fcb60e0",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b27324272a7f97cf5b5f8fcb60e0",
       "spotifyUrl": "https://open.spotify.com/track/4q5NYbemaxM9UaIksTraNW",
       "description": "",
       "isBside": false,
@@ -831,7 +869,7 @@
       ],
       "albumId": "album_curated_kick",
       "releaseDate": "2026-04-06",
-      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e023618bfb6c692f98762b0b8ae",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b2733618bfb6c692f98762b0b8ae",
       "spotifyUrl": "https://open.spotify.com/track/6Pv2Cowet3sAcKbGrcgHm0",
       "description": "",
       "isBside": false,
@@ -846,7 +884,7 @@
       ],
       "albumId": "album_curated_pretty",
       "releaseDate": "2026-07-08",
-      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0277d32118586f2e1053262fce",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b27377d32118586f2e1053262fce",
       "spotifyUrl": "https://open.spotify.com/track/26GehcyfHwgzfS0ok9yDYk",
       "description": "RESCENE’s remake of the KARA song.",
       "isBside": false,
@@ -861,7 +899,7 @@
       ],
       "albumId": "album_curated_crown",
       "releaseDate": "2026-04-25",
-      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e026717b0ce699044787c5d6ff3",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b2736717b0ce699044787c5d6ff3",
       "spotifyUrl": "https://open.spotify.com/track/2lQCNU00ySM4FJUbddbMUr",
       "description": "Perfect Crown original soundtrack, Part 6.",
       "isBside": false,
@@ -876,7 +914,7 @@
       ],
       "albumId": "album_curated_archive",
       "releaseDate": "2026-03-04",
-      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02581f90eb883308fbbdc3eab7",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b273581f90eb883308fbbdc3eab7",
       "spotifyUrl": "https://open.spotify.com/track/0QgDdreG91YZdh59ToleU9",
       "description": "Track from Archive. 1.",
       "isBside": false,
@@ -890,7 +928,7 @@
       ],
       "albumId": "album_curated_evan",
       "releaseDate": "2026-09-07",
-      "coverImage": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0274d28174d1da1e29394b85a1",
+      "coverImage": "https://image-cdn-fa.spotifycdn.com/image/ab67616d0000b27374d28174d1da1e29394b85a1",
       "spotifyUrl": "https://open.spotify.com/track/7fguLMcnTfPK8qSKGNMTPF",
       "description": "Title track from EVAN’s first mini album.",
       "isBside": false,
@@ -904,12 +942,39 @@
       ],
       "albumId": "album_curated_why",
       "releaseDate": "2026-08-10",
-      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e022e6090052314604f93f1ebe4",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b2732e6090052314604f93f1ebe4",
       "spotifyUrl": "https://open.spotify.com/track/3iHzvU39BS03PD0zpNa19b",
       "description": "",
       "isBside": true,
       "isOST": false,
       "musicVideoId": "musicVideo_curated_why"
+    },
+    {
+      "id": "song_curated_mars_twice",
+      "title": "MARS",
+      "artistIds": [
+        "group_3ed71665-58f0-4950-86dd-e9d6e0df43c7"
+      ],
+      "releaseDate": "2025-07-11",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b2737f5ac389dbcaf7a8c17371e3",
+      "spotifyUrl": "https://open.spotify.com/track/6B2WCk6chRbS7QHIeUYD1H",
+      "description": "Synth-pop track from TWICE’s THIS IS FOR.",
+      "isBside": true,
+      "videoUrl": "https://www.youtube.com/watch?v=N1ExjhcpLso",
+      "albumId": "album_curated_this_is_for_twice"
+    },
+    {
+      "id": "song_curated_chat_girlset",
+      "title": "CHAT",
+      "artistIds": [
+        "group_girlset_20261012"
+      ],
+      "releaseDate": "2026-07-17",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b27338a687567a763db543ff50d1",
+      "spotifyUrl": "https://open.spotify.com/track/1hNixpTJ3KtIQGYIdGWLoz",
+      "description": "Single by GIRLSET.",
+      "albumId": "album_curated_chat_girlset",
+      "musicVideoId": "musicVideo_curated_chat_girlset"
     }
   ],
   "musicVideos": [
@@ -919,7 +984,7 @@
       "songId": "song_curated_dead",
       "releaseDate": "2026-04-17",
       "videoUrl": "https://www.youtube.com/watch?v=ZeNOs_7kqaw",
-      "thumbnail": "https://i.ytimg.com/vi/ZeNOs_7kqaw/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/ZeNOs_7kqaw/maxresdefault.jpg",
       "description": "Directed by SUIKO (Koinrush)."
     },
     {
@@ -928,7 +993,7 @@
       "songId": "song_curated_ride",
       "releaseDate": "2026-06-22",
       "videoUrl": "https://www.youtube.com/watch?v=CsGENgLpyaw",
-      "thumbnail": "https://i.ytimg.com/vi/CsGENgLpyaw/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/CsGENgLpyaw/maxresdefault.jpg",
       "description": ""
     },
     {
@@ -937,7 +1002,7 @@
       "songId": "song_notion_blue_valentine_nmixx",
       "releaseDate": "2025-10-13",
       "videoUrl": "https://www.youtube.com/watch?v=EmeW6li6bbo",
-      "thumbnail": "https://i.ytimg.com/vi/EmeW6li6bbo/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/EmeW6li6bbo/maxresdefault.jpg",
       "description": ""
     },
     {
@@ -946,7 +1011,7 @@
       "songId": "song_curated_serenade",
       "releaseDate": "2026-01-12",
       "videoUrl": "https://www.youtube.com/watch?v=N9X1o0q4aIc",
-      "thumbnail": "https://i.ytimg.com/vi/N9X1o0q4aIc/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/N9X1o0q4aIc/maxresdefault.jpg",
       "description": ""
     },
     {
@@ -955,7 +1020,7 @@
       "songId": "song_curated_adore",
       "releaseDate": "2025-10-13",
       "videoUrl": "https://www.youtube.com/watch?v=gUSdNGgO7wE",
-      "thumbnail": "https://i.ytimg.com/vi/gUSdNGgO7wE/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/gUSdNGgO7wE/maxresdefault.jpg",
       "description": ""
     },
     {
@@ -964,7 +1029,7 @@
       "songId": "song_curated_shot",
       "releaseDate": "2026-01-13",
       "videoUrl": "https://www.youtube.com/watch?v=UvdsWrRTt-M",
-      "thumbnail": "https://i.ytimg.com/vi/UvdsWrRTt-M/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/UvdsWrRTt-M/maxresdefault.jpg",
       "description": ""
     },
     {
@@ -973,7 +1038,7 @@
       "songId": "song_curated_lxve",
       "releaseDate": "2025-10-31",
       "videoUrl": "https://www.youtube.com/watch?v=dW0X_xIrwh0",
-      "thumbnail": "https://i.ytimg.com/vi/dW0X_xIrwh0/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/dW0X_xIrwh0/maxresdefault.jpg",
       "description": ""
     },
     {
@@ -982,7 +1047,7 @@
       "songId": "song_curated_lemon",
       "releaseDate": "2026-05-29",
       "videoUrl": "https://www.youtube.com/watch?v=83C3TZ4Zm_o",
-      "thumbnail": "https://i.ytimg.com/vi/83C3TZ4Zm_o/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/83C3TZ4Zm_o/maxresdefault.jpg",
       "description": ""
     },
     {
@@ -991,7 +1056,7 @@
       "songId": "song_curated_kiss",
       "releaseDate": "2026-07-23",
       "videoUrl": "https://www.youtube.com/watch?v=inxzQt78lOk",
-      "thumbnail": "https://i.ytimg.com/vi/inxzQt78lOk/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/inxzQt78lOk/maxresdefault.jpg",
       "description": ""
     },
     {
@@ -1000,7 +1065,7 @@
       "songId": "song_curated_wav",
       "releaseDate": "2026-06-01",
       "videoUrl": "https://www.youtube.com/watch?v=QERKD90hG98",
-      "thumbnail": "https://i.ytimg.com/vi/QERKD90hG98/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/QERKD90hG98/maxresdefault.jpg",
       "description": ""
     },
     {
@@ -1009,7 +1074,7 @@
       "songId": "song_curated_golden",
       "releaseDate": "2026-06-26",
       "videoUrl": "https://www.youtube.com/watch?v=-q_S27LbNKU",
-      "thumbnail": "https://i.ytimg.com/vi/-q_S27LbNKU/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/-q_S27LbNKU/maxresdefault.jpg",
       "description": ""
     },
     {
@@ -1018,7 +1083,7 @@
       "songId": "song_curated_v8",
       "releaseDate": "2026-06-29",
       "videoUrl": "https://www.youtube.com/watch?v=pBpr9TnhhkE",
-      "thumbnail": "https://i.ytimg.com/vi/pBpr9TnhhkE/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/pBpr9TnhhkE/maxresdefault.jpg",
       "description": ""
     },
     {
@@ -1027,7 +1092,7 @@
       "songId": "song_curated_made",
       "releaseDate": "2026-07-06",
       "videoUrl": "https://www.youtube.com/watch?v=FFjDEkZg-54",
-      "thumbnail": "https://i.ytimg.com/vi/FFjDEkZg-54/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/FFjDEkZg-54/maxresdefault.jpg",
       "description": ""
     },
     {
@@ -1036,7 +1101,7 @@
       "songId": "song_curated_deep",
       "releaseDate": "2026-07-25",
       "videoUrl": "https://www.youtube.com/watch?v=lR1t5iheb9o",
-      "thumbnail": "https://i.ytimg.com/vi/lR1t5iheb9o/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/lR1t5iheb9o/maxresdefault.jpg",
       "description": ""
     },
     {
@@ -1045,7 +1110,7 @@
       "songId": "song_curated_core",
       "releaseDate": "2026-08-24",
       "videoUrl": "https://www.youtube.com/watch?v=9iK95Ez-Xto",
-      "thumbnail": "https://i.ytimg.com/vi/9iK95Ez-Xto/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/9iK95Ez-Xto/maxresdefault.jpg",
       "description": ""
     },
     {
@@ -1054,7 +1119,7 @@
       "songId": "song_curated_kick",
       "releaseDate": "2026-04-06",
       "videoUrl": "https://www.youtube.com/watch?v=i5S7DBQnqP0",
-      "thumbnail": "https://i.ytimg.com/vi/i5S7DBQnqP0/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/i5S7DBQnqP0/maxresdefault.jpg",
       "description": ""
     },
     {
@@ -1063,7 +1128,7 @@
       "songId": "song_curated_pretty",
       "releaseDate": "2026-07-08",
       "videoUrl": "https://www.youtube.com/watch?v=qZlu2j2SiBA",
-      "thumbnail": "https://i.ytimg.com/vi/qZlu2j2SiBA/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/qZlu2j2SiBA/maxresdefault.jpg",
       "description": ""
     },
     {
@@ -1072,7 +1137,7 @@
       "songId": "song_curated_crown-playlist",
       "releaseDate": "2026-04-25",
       "videoUrl": "https://www.youtube.com/watch?v=WAoXXfvcFuQ",
-      "thumbnail": "https://i.ytimg.com/vi/WAoXXfvcFuQ/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/WAoXXfvcFuQ/maxresdefault.jpg",
       "description": ""
     },
     {
@@ -1081,8 +1146,16 @@
       "songId": "song_curated_why",
       "releaseDate": "2026-08-10",
       "videoUrl": "https://www.youtube.com/watch?v=UsbRoaH6y-Q",
-      "thumbnail": "https://i.ytimg.com/vi/UsbRoaH6y-Q/hqdefault.jpg",
+      "thumbnail": "https://i.ytimg.com/vi/UsbRoaH6y-Q/maxresdefault.jpg",
       "description": ""
+    },
+    {
+      "id": "musicVideo_curated_chat_girlset",
+      "title": "GIRLSET \"CHAT\" Music Video",
+      "videoUrl": "https://www.youtube.com/watch?v=iQzBz-JV2zg",
+      "thumbnail": "https://i.ytimg.com/vi/iQzBz-JV2zg/maxresdefault.jpg",
+      "releaseDate": "2026-07-16",
+      "songId": "song_curated_chat_girlset"
     }
   ],
   "performances": [
@@ -1098,7 +1171,7 @@
       "date": "2026-01-25",
       "eventType": "Live performance",
       "videoUrl": "https://www.youtube.com/watch?v=cLk2bJMS2KI",
-      "image": "https://i.ytimg.com/vi/cLk2bJMS2KI/hqdefault.jpg",
+      "image": "https://i.ytimg.com/vi/cLk2bJMS2KI/sddefault.jpg",
       "description": "",
       "sourceLinks": [
         {
@@ -1123,7 +1196,7 @@
       "date": "2026-03-05",
       "eventType": "Live performance",
       "videoUrl": "https://www.youtube.com/watch?v=VJx_XALi2kA",
-      "image": "https://i.ytimg.com/vi/VJx_XALi2kA/hqdefault.jpg",
+      "image": "https://i.ytimg.com/vi/VJx_XALi2kA/maxresdefault.jpg",
       "description": ""
     },
     {
@@ -1138,7 +1211,7 @@
       "date": "2026-06-27",
       "eventType": "Choreography",
       "videoUrl": "https://www.youtube.com/watch?v=ke0UrNoe7-k",
-      "image": "https://i.ytimg.com/vi/ke0UrNoe7-k/hqdefault.jpg",
+      "image": "https://i.ytimg.com/vi/ke0UrNoe7-k/maxresdefault.jpg",
       "description": "",
       "sourceLinks": [
         {
@@ -1159,7 +1232,7 @@
       "date": "2026-08-02",
       "eventType": "Live performance",
       "videoUrl": "https://www.youtube.com/watch?v=eB-IK2wPWzw",
-      "image": "https://i.ytimg.com/vi/eB-IK2wPWzw/hqdefault.jpg",
+      "image": "https://i.ytimg.com/vi/eB-IK2wPWzw/maxresdefault.jpg",
       "description": ""
     },
     {
@@ -1174,7 +1247,7 @@
       "date": "2026-02-13",
       "eventType": "Live performance",
       "videoUrl": "https://www.youtube.com/watch?v=N_eqwatYCv0",
-      "image": "https://i.ytimg.com/vi/N_eqwatYCv0/hqdefault.jpg",
+      "image": "https://i.ytimg.com/vi/N_eqwatYCv0/maxresdefault.jpg",
       "description": "",
       "sourceLinks": [
         {
@@ -1195,7 +1268,7 @@
       "date": "2025-03-06",
       "eventType": "Live performance",
       "videoUrl": "https://www.youtube.com/watch?v=bBPNqn2PhFg",
-      "image": "https://i.ytimg.com/vi/bBPNqn2PhFg/hqdefault.jpg",
+      "image": "https://i.ytimg.com/vi/bBPNqn2PhFg/maxresdefault.jpg",
       "description": ""
     },
     {
@@ -1210,7 +1283,7 @@
       "date": "2026-09-14",
       "eventType": "Performance video",
       "videoUrl": "https://www.youtube.com/watch?v=E0JO9AaJHRE",
-      "image": "https://i.ytimg.com/vi/E0JO9AaJHRE/hqdefault.jpg",
+      "image": "https://i.ytimg.com/vi/E0JO9AaJHRE/maxresdefault.jpg",
       "description": "",
       "sourceLinks": [
         {
@@ -1227,7 +1300,7 @@
       "groupId": "group_kiiikiii",
       "songId": "song_curated_why",
       "musicVideoId": "musicVideo_curated_why",
-      "image": "https://i.ytimg.com/vi/UsbRoaH6y-Q/hqdefault.jpg",
+      "image": "https://i.ytimg.com/vi/UsbRoaH6y-Q/maxresdefault.jpg",
       "description": "KiiiKiii’s summer Y2K styling from the WhyKiiiKiii era.",
       "sourceLinks": [
         {
@@ -1252,10 +1325,17 @@
         "idol_curated_chaemin",
         "idol_curated_tarzzan"
       ],
-      "image": "https://i.ytimg.com/vi/OFE01FTVIEE/hqdefault.jpg",
+      "image": "https://occ-0-1110-3934.1.nflxso.net/dnm/api/v6/6AYY37jfdO6hpXcMjf9Yu5cnmO0/AAAABVNsq2UbJv42_JzRcEGX6x7JyTb9hpIhIe4Veg6RBGHxoxeApvf-iSWLHDidUhM4p3BQ3teM60DabvFHdNB3bv19CcyH0xM7j9cO.jpg?r=a5a",
       "videoUrl": "https://www.youtube.com/watch?v=OFE01FTVIEE",
       "website": "https://www.netflix.com/title/82647760",
-      "description": "A Korean variety series following four entertainers as they tackle a series of hikes together."
+      "description": "Na Young-seok and Park Hyun-yong’s Netflix variety series follows Car, the garden, DOWOON, Lee Chae-min and TARZZAN on hikes across South Korea.",
+      "searchAliases": [
+        "Take a Hit",
+        "Na Young-seok",
+        "Na PD",
+        "Nah Yung-suk",
+        "Park Hyun-yong"
+      ]
     }
   ],
   "memberships": [

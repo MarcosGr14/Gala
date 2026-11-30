@@ -13,7 +13,7 @@ import {
 import { saveRecord } from "../../services/catalogService.js";
 import { autocomplete } from "../../components/autocomplete.js";
 import { modal, toast } from "../../components/ui.js";
-import { escapeHtml as e } from "../../utils/helpers.js";
+import { escapeHtml as e, safeUrl } from "../../utils/helpers.js";
 import { openMetadataImporter } from "./metadataImporter.js";
 import { cleanYouTubeSongTitle, youtubeVideoId } from "../../services/metadataSearch.js";
 import { saveSongWithMusicVideo } from "../../services/songImportService.js";
@@ -220,7 +220,8 @@ export async function openEntityForm(type, record = null, onSaved = () => {}, de
         )
         .join("");
     } else if (input.tagName === "INPUT") input.type = field.type || "text";
-    let value = field.key === "photoFit" ? "cover" : record?.[field.key] ?? defaults[field.key];
+    let value = record?.[field.key] ?? defaults[field.key];
+    if (field.key === "photoFit") value ||= "cover";
     const personType = defaults.personType || record?.personType;
     if (field.key === "gender" && !value && personType)
       value = personType === "actor" ? "male" : personType === "actress" ? "female" : "";
@@ -237,6 +238,54 @@ export async function openEntityForm(type, record = null, onSaved = () => {}, de
     }
     if (field.key === "sortOrder" && !record) input.value = 0;
     label.append(input);
+    if (field.key === "photo") {
+      const photoField = document.createElement("div");
+      photoField.className = "photo-link-field";
+      photoField.append(label);
+      input.inputMode = "url";
+      input.placeholder = "https://…";
+      const hint = document.createElement("span");
+      hint.className = "small";
+      hint.id = id + "-hint";
+      hint.textContent = "Paste the image address. A preview appears below.";
+      input.setAttribute("aria-describedby", hint.id);
+      photoField.append(hint);
+      const directLink = (text) => safeUrl(text.trim());
+      const insert = (value) => {
+        input.value = value;
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+      };
+      const paste = document.createElement("button");
+      paste.type = "button";
+      paste.className = "text-link";
+      paste.textContent = "Paste photo link";
+      paste.onclick = async () => {
+        try {
+          const value = directLink(await navigator.clipboard.readText());
+          if (!value) throw new Error("No URL");
+          insert(value);
+        } catch {
+          hint.textContent = "Use your device’s Paste option in the Photo URL field.";
+        }
+        input.focus();
+      };
+      photoField.append(paste);
+      input.addEventListener("paste", (event) => {
+        const data = event.clipboardData;
+        if (!data) return;
+        const html = document.createElement("template");
+        html.innerHTML = data.getData("text/html");
+        const image = html.content.querySelector("img");
+        const uri = data.getData("text/uri-list").split(/\r?\n/).find((line) => line && !line.startsWith("#")) || "";
+        const value = directLink(image?.getAttribute("src") || "") || directLink(uri) || directLink(data.getData("text/plain"));
+        if (value) {
+          event.preventDefault();
+          insert(value);
+        }
+      });
+      form.append(photoField);
+      continue;
+    }
     form.append(label);
   }
   const personTypeInput = form.elements.namedItem("personType");
@@ -254,10 +303,10 @@ export async function openEntityForm(type, record = null, onSaved = () => {}, de
     const preview = form.querySelector("[data-photo-preview]");
     if (!preview) return;
     const image = preview.querySelector("img"),
-      src = form.elements.namedItem("photo")?.value.trim(),
+      src = safeUrl(form.elements.namedItem("photo")?.value.trim()),
       x = form.elements.namedItem("photoPositionX")?.value ?? 50,
       y = form.elements.namedItem("photoPositionY")?.value ?? 50,
-      fit = "cover";
+      fit = form.elements.namedItem("photoFit")?.value || "cover";
     if (src) image.src = src;
     else image.removeAttribute("src");
     image.hidden = !src;
@@ -268,8 +317,13 @@ export async function openEntityForm(type, record = null, onSaved = () => {}, de
     const preview = document.createElement("div");
     preview.className = "photo-adjust-preview";
     preview.dataset.photoPreview = "";
-    preview.innerHTML = '<div class="photo-preview-frame"><img alt="Photo framing preview" hidden></div><p>Adjust the image position; the photo fills the frame.</p>';
+    preview.innerHTML = '<div class="photo-preview-frame"><img alt="Photo framing preview" hidden></div><p data-photo-error role="status" hidden>This link could not load an image. Copy the image address from the source and try again.</p>';
     form.append(preview);
+    const image = preview.querySelector("img");
+    const photoError = preview.querySelector("[data-photo-error]");
+    image.onload = () => { photoError.hidden = true; };
+    image.onerror = () => { image.hidden = true; photoError.hidden = false; };
+    form.elements.namedItem("photo")?.addEventListener("input", () => { photoError.hidden = true; });
     form.elements.namedItem("photo")?.addEventListener("input", updatePhotoPreview);
     form.elements.namedItem("photoFit")?.addEventListener("change", updatePhotoPreview);
     updatePhotoPreview();
