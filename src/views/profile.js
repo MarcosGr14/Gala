@@ -102,8 +102,10 @@ export function renderProfile(type, id, data, canEdit = true) {
   const collaborators = [
     ...new Map(
       stats.direct
+        .filter((award) => !stats.subunitAwards.includes(award))
         .flatMap((a) => populateAward(a, index).winners)
         .filter((w) => w.id !== id || w.entityType !== type)
+        .filter((w) => w.entityType !== "group" || !subunits.some((unit) => unit.id === w.id))
         .map((w) => [w.entityType + ":" + w.id, w]),
     ).values(),
   ];
