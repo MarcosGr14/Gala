@@ -1,6 +1,7 @@
 import Dexie from "dexie";
 import { seedDatabase, initialCategories } from "./seed.js";
 import { categoryDefaults } from "./catalog.js";
+import { mergeCuratedCatalog } from "../services/curatedCatalog.js";
 import { mergePublishedCatalogAdditions } from "../services/publishedCatalogAdditions.js";
 
 const schemaV1 = {
@@ -170,6 +171,7 @@ export function createDatabase(name = "KPopGalaDatabase") {
   database.on("ready", () => {
     if (typeof window !== "undefined") setTimeout(() => {
       mergePublishedCatalogAdditions(database)
+        .then(() => mergeCuratedCatalog(database))
         .then(() => globalThis.window?.dispatchEvent(new Event("catalog-changed")))
         .catch((error) => {
           console.warn("Could not merge published catalog additions.", error);

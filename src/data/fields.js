@@ -60,6 +60,8 @@ export const FORMS = {
       ref("albumId", "Album", ["album"]),
       date("releaseDate", "Release date"),
       url("coverImage", "Cover URL"),
+      url("spotifyUrl", "Spotify URL"),
+      url("videoUrl", "Official audio URL"),
       ref("musicVideoId", "Music video", ["musicVideo"]),
       text("description", "Description"),
       { key: "isBside", label: "B-side", type: "checkbox" },
@@ -74,6 +76,8 @@ export const FORMS = {
       artists(),
       date("releaseDate", "Release date"),
       url("coverImage", "Cover URL"),
+      url("spotifyUrl", "Spotify URL"),
+      url("videoUrl", "Featured video URL"),
       select("albumType", "Album type", [
         "album",
         "mini",
@@ -115,7 +119,8 @@ export const FORMS = {
     table: "outfits",
     fields: [
       text("title", "Title", true),
-      ref("idolId", "Idol", ["idol"], false, true),
+      ref("idolId", "Idol", ["idol"]),
+      ref("groupId", "Group", ["group"]),
       ref("musicVideoId", "Music video", ["musicVideo"]),
       ref("songId", "Song", ["song"]),
       ...media,

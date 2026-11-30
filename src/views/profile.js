@@ -47,13 +47,15 @@ export function renderProfile(type, id, data) {
       const rows = data[table].filter(
         (r) =>
           r.id !== id &&
-          ((r.artistIds || []).includes(id) ||
+          ((t === "album" && r.id === entity.albumId) ||
+            (r.artistIds || []).includes(id) ||
             (r.groupIds || []).includes(id) ||
             (r.actorIds || []).includes(id) ||
             (r.directorIds || []).includes(id) ||
             (r.writerIds || []).includes(id) ||
             (r.agencyIds || []).includes(id) ||
             r.idolId === id ||
+            r.groupId === id ||
             r.albumId === id ||
             r.songId === id ||
             r.musicVideoId === id ||
@@ -102,7 +104,21 @@ export function renderProfile(type, id, data) {
     ? [entity.format, entity.status, entity.network, entity.genre, entity.seasons ? `${entity.seasons} seasons` : "", entity.episodes ? `${entity.episodes} episodes` : ""].filter(Boolean)
     : [];
   const back = type === "group" ? "groups" : type === "idol" ? (["actor", "actress"].includes(entity.personType) ? "actors" : "artists") : "admin";
-  const root = page(`<a class="text-link" href="#${back}">← Back to the archive</a><header class="profile-header">${photo(entity)}<div><p class="eyebrow">${e(entity.subtitle)} · ${e(entity.status || "ARCHIVE")}</p><h1>${e(entity.name)}</h1><button class="button secondary compact" data-edit-profile>Edit ${e(FORMS[type]?.label || type)}</button><p class="lede">${e(entity.description || entity.roles || "")}</p><p class="small">${entity.debutDate ? "DEBUT · " + e(entity.debutDate) : entity.releaseDate ? "RELEASED · " + e(entity.releaseDate) : ""}</p>${safeUrl(entity.website) ? '<a class="text-link" target="_blank" rel="noopener noreferrer" href="' + e(safeUrl(entity.website)) + '">Website ↗</a>' : safeUrl(entity.videoUrl) ? '<a class="text-link" target="_blank" rel="noopener noreferrer" href="' + e(safeUrl(entity.videoUrl)) + '">Watch video ↗</a>' : ""}</div></header>
+  const profileLinks = [
+    { label: "Play on Spotify", url: entity.spotifyUrl },
+    { label: "Website", url: entity.website },
+    { label: type === "drama" ? "Watch trailer" : type === "song" ? "Official audio" : "Watch video", url: entity.videoUrl },
+    { label: "Watch music video", url: index.musicVideos.get(entity.musicVideoId)?.videoUrl },
+    ...(Array.isArray(entity.sourceLinks) ? entity.sourceLinks : []),
+  ];
+  const seenLinks = new Set();
+  const links = profileLinks.map(({ label, url }) => {
+    const href = safeUrl(url);
+    if (!href || seenLinks.has(href)) return "";
+    seenLinks.add(href);
+    return `<a class="text-link" target="_blank" rel="noopener noreferrer" href="${e(href)}">${e(label)} ↗</a>`;
+  }).join("");
+  const root = page(`<a class="text-link" href="#${back}">← Back to the archive</a><header class="profile-header">${photo(entity)}<div><p class="eyebrow">${e(entity.subtitle)} · ${e(entity.status || "ARCHIVE")}</p><h1>${e(entity.name)}</h1><button class="button secondary compact" data-edit-profile>Edit ${e(FORMS[type]?.label || type)}</button><p class="lede">${e(entity.description || entity.roles || "")}</p><p class="small">${entity.debutDate ? "DEBUT · " + e(entity.debutDate) : entity.releaseDate ? "RELEASED · " + e(entity.releaseDate) : ""}</p>${links ? `<div class="actions">${links}</div>` : ""}</div></header>
  <div class="metrics">${metric(type === "group" ? stats.totalLegacyAwards : stats.directWins, type === "group" ? "Legacy awards" : "Total awards")}${metric(stats.directEntityWins, "Direct wins")}${metric(stats.directDaesangs, "Daesangs incl. songs & albums")}${type === "group" ? metric(stats.associatedMemberWins, "Associated wins") + metric(stats.associatedDaesangs, "Associated Daesangs") + metric(stats.legacyDaesangs, "Legacy Daesangs") : ""}${metric(stats.winRate === null ? "—" : stats.winRate + "%", "Win rate")}${metric(stats.seasonsWon, "Seasons won")}${metric(stats.bestSeason, "Best season")}</div>
  ${dramaFacts.length ? '<p class="small">' + dramaFacts.map(e).join(" · ") + '</p>' : ""}
  <p class="small">Win rate is matched nominations divided by distinct recorded nominations. Best season uses ${type === "group" ? "Legacy" : "direct"} awards; tied seasons show the most recent year.</p>

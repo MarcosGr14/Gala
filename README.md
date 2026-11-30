@@ -23,6 +23,10 @@ builds and publishes the site. A first visit on Pages loads the checked-in
 `public/archive-backup.json` into that browser's local archive; later backups
 remain local to each browser and should be exported before replacing them.
 
+Published entries in `public/curated-catalog.json` are merged into new and
+existing browser archives. This file contains catalog entries and media links,
+so a personal backup is not needed to publish a catalog update.
+
 When updating the published starting archive, replace both
 `public/archive-backup.json` and `kpop-gala-2026-10-04-merged.json` with the
 new merged export before publishing.

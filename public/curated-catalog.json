@@ -1,0 +1,1287 @@
+{
+  "groups": [
+    {
+      "id": "group_xdinary_heroes",
+      "name": "Xdinary Heroes",
+      "type": "band",
+      "status": "active"
+    },
+    {
+      "id": "group_nmixx",
+      "name": "NMIXX",
+      "type": "gg",
+      "status": "active"
+    },
+    {
+      "id": "group_dxs",
+      "name": "DxS",
+      "type": "subunit",
+      "status": "active",
+      "description": "SEVENTEEN subunit formed by DK and SEUNGKWAN."
+    },
+    {
+      "id": "group_lngshot",
+      "name": "LNGSHOT",
+      "type": "bg",
+      "status": "active"
+    },
+    {
+      "id": "group_aespa",
+      "name": "aespa",
+      "type": "gg",
+      "status": "active"
+    },
+    {
+      "id": "group_treasure",
+      "name": "TREASURE",
+      "type": "bg",
+      "status": "active"
+    },
+    {
+      "id": "group_ateez",
+      "name": "ATEEZ",
+      "type": "bg",
+      "status": "active"
+    },
+    {
+      "id": "group_v8",
+      "name": "V8",
+      "type": "subunit",
+      "status": "active",
+      "description": "SEVENTEEN subunit formed by THE 8 and VERNON."
+    },
+    {
+      "id": "group_idle",
+      "name": "i-dle",
+      "type": "gg",
+      "status": "active"
+    },
+    {
+      "id": "group_alice_syndrome",
+      "name": "ALICE SYNDROME",
+      "type": "gg",
+      "status": "active"
+    },
+    {
+      "id": "group_xg",
+      "name": "XG",
+      "type": "gg",
+      "status": "active"
+    },
+    {
+      "id": "group_kickflip",
+      "name": "KickFlip",
+      "type": "bg",
+      "status": "active"
+    },
+    {
+      "id": "group_rescene",
+      "name": "RESCENE",
+      "type": "gg",
+      "status": "active"
+    },
+    {
+      "id": "group_kiiikiii",
+      "name": "KiiiKiii",
+      "type": "gg",
+      "status": "active"
+    }
+  ],
+  "idols": [
+    {
+      "id": "idol_curated_evan",
+      "stageName": "EVAN",
+      "roles": "Vocalist",
+      "status": "active",
+      "matchIds": [
+        "idol_evan_20261012",
+        "idol_evan_20261115"
+      ],
+      "personType": "soloist",
+      "isSoloist": true
+    },
+    {
+      "id": "idol_curated_yves",
+      "stageName": "Yves",
+      "roles": "Vocalist",
+      "status": "active",
+      "matchIds": [
+        "idol_yves_20261012"
+      ],
+      "personType": "soloist",
+      "isSoloist": true
+    },
+    {
+      "id": "idol_curated_woodz",
+      "stageName": "WOODZ",
+      "roles": "Singer-songwriter",
+      "status": "active",
+      "matchIds": [
+        "idol_073308de-2ce3-407c-97f4-6dad7ed0f84b"
+      ],
+      "personType": "soloist",
+      "isSoloist": true
+    },
+    {
+      "id": "idol_curated_oxynova",
+      "stageName": "OXYNOVA",
+      "roles": "Rapper",
+      "status": "active",
+      "matchIds": [],
+      "personType": "soloist",
+      "isSoloist": true
+    },
+    {
+      "id": "idol_curated_mason",
+      "stageName": "MASON HOME",
+      "roles": "Rapper",
+      "status": "active",
+      "matchIds": [],
+      "personType": "soloist",
+      "isSoloist": true
+    },
+    {
+      "id": "idol_curated_milli",
+      "stageName": "MILLI",
+      "roles": "Rapper",
+      "status": "active",
+      "matchIds": [],
+      "personType": "soloist",
+      "isSoloist": true
+    },
+    {
+      "id": "idol_curated_foggy",
+      "stageName": "foggyatthebottom",
+      "roles": "Rapper",
+      "status": "active",
+      "matchIds": [],
+      "personType": "soloist",
+      "isSoloist": true
+    },
+    {
+      "id": "idol_curated_osun",
+      "stageName": "OSUN",
+      "roles": "Rapper",
+      "status": "active",
+      "matchIds": [],
+      "personType": "soloist",
+      "isSoloist": true
+    },
+    {
+      "id": "idol_curated_loco",
+      "stageName": "Loco",
+      "roles": "Rapper",
+      "status": "active",
+      "matchIds": [],
+      "personType": "soloist",
+      "isSoloist": true
+    },
+    {
+      "id": "idol_dk_3888971e",
+      "stageName": "DK",
+      "status": "active"
+    },
+    {
+      "id": "idol_seungkwan_3888971e",
+      "stageName": "SEUNGKWAN",
+      "status": "active"
+    },
+    {
+      "id": "idol_the_8_3888971e",
+      "stageName": "THE 8",
+      "status": "active"
+    },
+    {
+      "id": "idol_vernon_3888971e",
+      "stageName": "VERNON",
+      "status": "active"
+    },
+    {
+      "id": "idol_curated_collapsedone",
+      "stageName": "collapsedone",
+      "roles": "Producer, songwriter",
+      "status": "active",
+      "realName": "Lee Woo-min",
+      "personType": "soloist",
+      "isSoloist": true,
+      "photo": "https://d1meds70430yck.cloudfront.net/publishing/legacy/pbsdata00/F20151117143638.jpg",
+      "description": "Woo Min Lee is a producer and songwriter with JYP Publishing. His credits span releases by TWICE, NMIXX and Xdinary Heroes.",
+      "website": "https://www.jyppub.com/en/artists/8"
+    },
+    {
+      "id": "idol_curated_garden",
+      "stageName": "Car, the garden",
+      "roles": "",
+      "status": "active",
+      "personType": "idol"
+    },
+    {
+      "id": "idol_curated_dowoon",
+      "stageName": "DOWOON",
+      "roles": "",
+      "status": "active",
+      "personType": "idol"
+    },
+    {
+      "id": "idol_curated_chaemin",
+      "stageName": "Lee Chae-min",
+      "roles": "",
+      "status": "active",
+      "personType": "actor"
+    },
+    {
+      "id": "idol_curated_tarzzan",
+      "stageName": "TARZZAN",
+      "roles": "",
+      "status": "active",
+      "personType": "idol"
+    }
+  ],
+  "agencies": [
+    {
+      "id": "agency_curated_starship",
+      "name": "Starship Entertainment",
+      "type": "agency",
+      "website": "https://www.starship-ent.com/",
+      "logo": "https://yt3.googleusercontent.com/c2LyKbd5-cpSpF5LVdJKgoP_dek-u3CvQwSlOVr5dMa5qss3nL4G_xFJYscI5GXT2t45BVAH=s900-c-k-c0x00ffffff-no-rj",
+      "description": "South Korean agency behind IVE, MONSTA X, WJSN, CRAVITY and KiiiKiii.",
+      "sourceLinks": [
+        {
+          "label": "Official YouTube channel",
+          "url": "https://www.youtube.com/channel/UCcK3xJHkLw25s7DuzxUleQA"
+        }
+      ]
+    },
+    {
+      "id": "agency_curated_more",
+      "name": "MORE VISION",
+      "type": "agency",
+      "website": "https://morevision.kr/",
+      "logo": "https://yt3.googleusercontent.com/U6oHcNJk3Aj1YZffGgoQEIbQkdSi8QCougfi38-YDjYknyrEf7YEdoE2o2FnljRYRs-puSx7=s900-c-k-c0x00ffffff-no-rj",
+      "description": "Music and entertainment company founded by Jay Park in 2022. Its roster includes LNGSHOT.",
+      "sourceLinks": [
+        {
+          "label": "Official YouTube channel",
+          "url": "https://www.youtube.com/channel/UCSLm3xCghitjZUk-zDM91aQ"
+        }
+      ]
+    },
+    {
+      "id": "agency_curated_kq",
+      "name": "KQ Entertainment",
+      "type": "agency",
+      "website": "https://kqent.com/",
+      "logo": "https://yt3.googleusercontent.com/ytc/AIdro_kFNDCSeA1f1TqRecSGEBgUIm_7SgADZBJpcwazGO-mnVg=s900-c-k-c0x00ffffff-no-rj",
+      "description": "South Korean agency behind ATEEZ and xikers.",
+      "sourceLinks": [
+        {
+          "label": "Official YouTube channel",
+          "url": "https://www.youtube.com/channel/UCQdq-lqPEq_yZ_wP_kuVB9Q"
+        }
+      ]
+    }
+  ],
+  "albums": [
+    {
+      "id": "album_curated_blue",
+      "title": "Blue Valentine",
+      "artistIds": [
+        "group_nmixx"
+      ],
+      "releaseDate": "2025-10-13",
+      "albumType": "album",
+      "coverImage": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02ee26bd5ae483fc54e6ef9e74",
+      "spotifyUrl": "https://open.spotify.com/album/42URGYboRJEQPwXj7wlsoB",
+      "videoUrl": "https://www.youtube.com/watch?v=EmeW6li6bbo"
+    },
+    {
+      "id": "album_curated_dead",
+      "title": "DEAD AND",
+      "artistIds": [
+        "group_xdinary_heroes"
+      ],
+      "releaseDate": "2026-04-17",
+      "albumType": "mini",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0211461673388e8f21f4fdc67b",
+      "spotifyUrl": "https://open.spotify.com/album/4ZkG5DPuj47UvzoZ2bAVOU",
+      "videoUrl": "https://www.youtube.com/watch?v=ZeNOs_7kqaw"
+    },
+    {
+      "id": "album_curated_ride",
+      "title": "RIDE OR DIE",
+      "artistIds": [
+        "idol_curated_evan"
+      ],
+      "releaseDate": "2026-06-22",
+      "albumType": "single",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0237914cfc529f347fc4ddd593",
+      "spotifyUrl": "https://open.spotify.com/album/7BUNjTAZNdAbZ3GEhv7F25"
+    },
+    {
+      "id": "album_curated_serenade",
+      "title": "Serenade",
+      "artistIds": [
+        "group_dxs"
+      ],
+      "releaseDate": "2026-01-12",
+      "albumType": "mini",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e022586dbb6f291f18a17a9c07a",
+      "spotifyUrl": "https://open.spotify.com/album/3y4DPsgAsvEMFLrm4yHmG7"
+    },
+    {
+      "id": "album_curated_ssak",
+      "title": "Show Me The Money 12 Episode 1",
+      "artistIds": [
+        "idol_curated_oxynova",
+        "idol_curated_mason",
+        "idol_curated_milli",
+        "idol_curated_foggy",
+        "idol_curated_osun",
+        "idol_curated_loco"
+      ],
+      "releaseDate": "2026-03-06",
+      "albumType": "compilation",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e023745e2d4fd21e243eca7d36c",
+      "spotifyUrl": "https://open.spotify.com/album/67ieVVFQxypYAvx3FirGoG"
+    },
+    {
+      "id": "album_curated_shot",
+      "title": "SHOT CALLERS",
+      "artistIds": [
+        "group_lngshot"
+      ],
+      "releaseDate": "2026-01-13",
+      "albumType": "mini",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e029ae175cd44e09688bb7c0f4f",
+      "spotifyUrl": "https://open.spotify.com/album/6M05ADW4mz2x07jIpIzCXR"
+    },
+    {
+      "id": "album_curated_lxve",
+      "title": "LXVE to DEATH",
+      "artistIds": [
+        "group_xdinary_heroes"
+      ],
+      "releaseDate": "2025-10-24",
+      "albumType": "mini",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e028eb9adaf5d3b8120a22d6d56",
+      "spotifyUrl": "https://open.spotify.com/album/04WcDHoLelHf9ajNp6HXkD"
+    },
+    {
+      "id": "album_curated_lemon",
+      "title": "LEMONADE - The 2nd Album",
+      "artistIds": [
+        "group_aespa"
+      ],
+      "releaseDate": "2026-05-29",
+      "albumType": "album",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0253ca3f7b64b26001a22ea1c3",
+      "spotifyUrl": "https://open.spotify.com/album/2233LC6uuoi67lGcO2OaBm"
+    },
+    {
+      "id": "album_curated_kiss",
+      "title": "KISS N TELL",
+      "artistIds": [
+        "group_aespa"
+      ],
+      "releaseDate": "2026-07-24",
+      "albumType": "mini",
+      "coverImage": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02304c46fde5f5244a66f7317b",
+      "spotifyUrl": "https://open.spotify.com/album/5pwhf4kv2qX10i6k2uJsFp"
+    },
+    {
+      "id": "album_curated_wav",
+      "title": "4th MINI ALBUM [NEW WAV]",
+      "artistIds": [
+        "group_treasure"
+      ],
+      "releaseDate": "2026-06-01",
+      "albumType": "mini",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e024bfa7f88b274b4e53caba279",
+      "spotifyUrl": "https://open.spotify.com/album/1IinX64nobDfparPym8DlR"
+    },
+    {
+      "id": "album_curated_golden",
+      "title": "GOLDEN HOUR : Part.5",
+      "artistIds": [
+        "group_ateez"
+      ],
+      "releaseDate": "2026-06-26",
+      "albumType": "mini",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e027e77585ffef632e51313b3e0",
+      "spotifyUrl": "https://open.spotify.com/album/6Eg6B1mgGj2dGLBajzsVpV"
+    },
+    {
+      "id": "album_curated_v8",
+      "title": "V8",
+      "artistIds": [
+        "group_v8"
+      ],
+      "releaseDate": "2026-06-29",
+      "albumType": "mini",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02b6e41dbf924b820c20644bf2",
+      "spotifyUrl": "https://open.spotify.com/album/5HQrHtpGthJMePFhXT3jKS"
+    },
+    {
+      "id": "album_curated_made",
+      "title": "We made",
+      "artistIds": [
+        "group_idle"
+      ],
+      "releaseDate": "2026-07-06",
+      "albumType": "mini",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02068f50412a462f651a95dbcb",
+      "spotifyUrl": "https://open.spotify.com/album/6zmBnUxSBXV1d0xNnxtgTp"
+    },
+    {
+      "id": "album_curated_deep",
+      "title": "Deep Dive",
+      "artistIds": [
+        "group_alice_syndrome"
+      ],
+      "releaseDate": "2026-07-25",
+      "albumType": "single",
+      "coverImage": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02256814c4f9a5e7005e910901",
+      "spotifyUrl": "https://open.spotify.com/album/6OHUIjVYP12r5212ioJtRI"
+    },
+    {
+      "id": "album_curated_bloom",
+      "title": "I Did: Bloom (Deluxe)",
+      "artistIds": [
+        "idol_curated_yves"
+      ],
+      "releaseDate": "2025-01-17",
+      "albumType": "mini",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0202a21855a4d35f53f8869842",
+      "spotifyUrl": "https://open.spotify.com/album/2haRGdLvimDfNlDBW1LAt1"
+    },
+    {
+      "id": "album_curated_core",
+      "title": "THE CORE - 核",
+      "artistIds": [
+        "group_xg"
+      ],
+      "releaseDate": "2026-01-23",
+      "albumType": "album",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0224272a7f97cf5b5f8fcb60e0",
+      "spotifyUrl": "https://open.spotify.com/album/22KDw9pbkC6MYgJ8hIBSSw"
+    },
+    {
+      "id": "album_curated_kick",
+      "title": "My First Kick",
+      "artistIds": [
+        "group_kickflip"
+      ],
+      "releaseDate": "2026-04-06",
+      "albumType": "mini",
+      "coverImage": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e023618bfb6c692f98762b0b8ae",
+      "spotifyUrl": "https://open.spotify.com/album/1EEdwHORT4MXfYmQ6RvJxa"
+    },
+    {
+      "id": "album_curated_pretty",
+      "title": "Pretty Girl - Special Single",
+      "artistIds": [
+        "group_rescene"
+      ],
+      "releaseDate": "2026-07-08",
+      "albumType": "single",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0277d32118586f2e1053262fce",
+      "spotifyUrl": "https://open.spotify.com/album/5fooRwtJmNvt64WhLN5Chy"
+    },
+    {
+      "id": "album_curated_why",
+      "title": "WhyKiiiKiii",
+      "artistIds": [
+        "group_kiiikiii"
+      ],
+      "releaseDate": "2026-08-10",
+      "albumType": "mini",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e022e6090052314604f93f1ebe4",
+      "spotifyUrl": "https://open.spotify.com/album/6RrIZArw9cEz8gbpiylYFz"
+    },
+    {
+      "id": "album_curated_crown",
+      "title": "Perfect Crown OST Part.6",
+      "artistIds": [
+        "idol_curated_woodz"
+      ],
+      "releaseDate": "2026-04-25",
+      "albumType": "single",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e026717b0ce699044787c5d6ff3",
+      "spotifyUrl": "https://open.spotify.com/album/4gfK22mKqaAaF3map8MvnM"
+    },
+    {
+      "id": "album_curated_evan",
+      "title": "Death of Me",
+      "artistIds": [
+        "idol_curated_evan"
+      ],
+      "releaseDate": "2026-09-07",
+      "albumType": "mini",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0274d28174d1da1e29394b85a1",
+      "spotifyUrl": "https://open.spotify.com/album/5hYH4zxmh1ePXZaxFyj9wB"
+    },
+    {
+      "id": "album_curated_archive",
+      "title": "Archive. 1",
+      "artistIds": [
+        "idol_curated_woodz"
+      ],
+      "releaseDate": "2026-03-04",
+      "albumType": "album",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02581f90eb883308fbbdc3eab7",
+      "spotifyUrl": "https://open.spotify.com/album/4b2SRu119PeGbPd4LEC0fs"
+    }
+  ],
+  "songs": [
+    {
+      "id": "song_curated_dead",
+      "title": "Voyager",
+      "artistIds": [
+        "group_xdinary_heroes"
+      ],
+      "albumId": "album_curated_dead",
+      "releaseDate": "2026-04-17",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0211461673388e8f21f4fdc67b",
+      "spotifyUrl": "https://open.spotify.com/track/4dUpvz6olaLXl3YIV3U6Kn",
+      "description": "Lead single from DEAD AND.",
+      "isBside": false,
+      "isOST": false,
+      "musicVideoId": "musicVideo_curated_dead",
+      "sourceLinks": [
+        {
+          "label": "Official audio",
+          "url": "https://www.youtube.com/watch?v=pi7NUgYYC4Q"
+        }
+      ]
+    },
+    {
+      "id": "song_curated_ride",
+      "title": "Ride or Die",
+      "artistIds": [
+        "idol_curated_evan"
+      ],
+      "albumId": "album_curated_ride",
+      "releaseDate": "2026-06-22",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0237914cfc529f347fc4ddd593",
+      "spotifyUrl": "https://open.spotify.com/track/2KQIWXg1oWdkbE04CqcE4E",
+      "description": "EVAN’s debut single.",
+      "isBside": false,
+      "isOST": false,
+      "musicVideoId": "musicVideo_curated_ride"
+    },
+    {
+      "id": "song_notion_blue_valentine_nmixx",
+      "title": "Blue Valentine",
+      "artistIds": [
+        "group_nmixx"
+      ],
+      "albumId": "album_curated_blue",
+      "releaseDate": "2025-10-13",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02ee26bd5ae483fc54e6ef9e74",
+      "spotifyUrl": "https://open.spotify.com/track/4i0HNuFEH6P6K4UnsY5uUh",
+      "description": "Title track from NMIXX’s first full album.",
+      "isBside": false,
+      "isOST": false,
+      "musicVideoId": "musicVideo_curated_blue",
+      "sourceLinks": [
+        {
+          "label": "Official audio",
+          "url": "https://www.youtube.com/watch?v=TLftyCObb_E"
+        }
+      ]
+    },
+    {
+      "id": "song_curated_serenade",
+      "title": "Blue",
+      "artistIds": [
+        "group_dxs"
+      ],
+      "albumId": "album_curated_serenade",
+      "releaseDate": "2026-01-12",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e022586dbb6f291f18a17a9c07a",
+      "spotifyUrl": "https://open.spotify.com/track/7KOijaSUhe0dyiKNZLsl8X",
+      "description": "Lead single by the SEVENTEEN subunit of DK and SEUNGKWAN.",
+      "isBside": false,
+      "isOST": false,
+      "musicVideoId": "musicVideo_curated_serenade",
+      "sourceLinks": [
+        {
+          "label": "Epilogue MV",
+          "url": "https://www.youtube.com/watch?v=dZNPbNkKAss"
+        }
+      ]
+    },
+    {
+      "id": "song_curated_ssak",
+      "title": "SSAK (Feat. Loco) (Prod. By GRAY)",
+      "artistIds": [
+        "idol_curated_oxynova",
+        "idol_curated_mason",
+        "idol_curated_milli",
+        "idol_curated_foggy",
+        "idol_curated_osun",
+        "idol_curated_loco"
+      ],
+      "albumId": "album_curated_ssak",
+      "releaseDate": "2026-03-06",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e023745e2d4fd21e243eca7d36c",
+      "spotifyUrl": "https://open.spotify.com/track/0FOReGSXypVBP1q3CLEbfN",
+      "description": "Show Me The Money 12 song mission. Produced by GRAY, featuring Loco.",
+      "isBside": false,
+      "isOST": false,
+      "videoUrl": "https://www.youtube.com/watch?v=bjjs-14horc"
+    },
+    {
+      "id": "song_curated_adore",
+      "title": "ADORE U",
+      "artistIds": [
+        "group_nmixx"
+      ],
+      "albumId": "album_curated_blue",
+      "releaseDate": "2025-10-13",
+      "coverImage": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02ee26bd5ae483fc54e6ef9e74",
+      "spotifyUrl": "https://open.spotify.com/track/0mPYjKXaHYMPhtq0hCIkgn",
+      "description": "B-side from Blue Valentine.",
+      "isBside": true,
+      "isOST": false,
+      "musicVideoId": "musicVideo_curated_adore",
+      "sourceLinks": [
+        {
+          "label": "Official audio",
+          "url": "https://www.youtube.com/watch?v=756xAsYT3T0"
+        }
+      ]
+    },
+    {
+      "id": "song_curated_shot",
+      "title": "Never Let Go",
+      "artistIds": [
+        "group_lngshot"
+      ],
+      "albumId": "album_curated_shot",
+      "releaseDate": "2026-01-13",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e029ae175cd44e09688bb7c0f4f",
+      "spotifyUrl": "https://open.spotify.com/track/37xebnhvUyM8VyyDDeo65d",
+      "description": "Closing track from the debut EP SHOT CALLERS.",
+      "isBside": true,
+      "isOST": false,
+      "musicVideoId": "musicVideo_curated_shot",
+      "sourceLinks": [
+        {
+          "label": "Official audio",
+          "url": "https://www.youtube.com/watch?v=sOsh_GKOny4"
+        }
+      ]
+    },
+    {
+      "id": "song_curated_lxve",
+      "title": "Lost and Found",
+      "artistIds": [
+        "group_xdinary_heroes"
+      ],
+      "albumId": "album_curated_lxve",
+      "releaseDate": "2025-10-24",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e028eb9adaf5d3b8120a22d6d56",
+      "spotifyUrl": "https://open.spotify.com/track/5TCoMwP1pPB9BSRIw86IvX",
+      "description": "Opening track from LXVE to DEATH.",
+      "isBside": true,
+      "isOST": false,
+      "musicVideoId": "musicVideo_curated_lxve"
+    },
+    {
+      "id": "song_curated_lemon",
+      "title": "LEMONADE",
+      "artistIds": [
+        "group_aespa"
+      ],
+      "albumId": "album_curated_lemon",
+      "releaseDate": "2026-05-29",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0253ca3f7b64b26001a22ea1c3",
+      "spotifyUrl": "https://open.spotify.com/track/2oR7jPvWPC08Su4KYmKR3O",
+      "description": "",
+      "isBside": false,
+      "isOST": false,
+      "musicVideoId": "musicVideo_curated_lemon"
+    },
+    {
+      "id": "song_curated_kiss",
+      "title": "KISS N TELL",
+      "artistIds": [
+        "group_aespa"
+      ],
+      "albumId": "album_curated_kiss",
+      "releaseDate": "2026-07-24",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02304c46fde5f5244a66f7317b",
+      "spotifyUrl": "https://open.spotify.com/track/3Fse9qXqMNey4TL5mLy8IF",
+      "description": "",
+      "isBside": false,
+      "isOST": false,
+      "musicVideoId": "musicVideo_curated_kiss"
+    },
+    {
+      "id": "song_curated_wav",
+      "title": "IF I",
+      "artistIds": [
+        "group_treasure"
+      ],
+      "albumId": "album_curated_wav",
+      "releaseDate": "2026-06-01",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e024bfa7f88b274b4e53caba279",
+      "spotifyUrl": "https://open.spotify.com/track/3IWNxztdd0eOeB2Zsslqa3",
+      "description": "",
+      "isBside": false,
+      "isOST": false,
+      "musicVideoId": "musicVideo_curated_wav"
+    },
+    {
+      "id": "song_curated_golden",
+      "title": "BAD",
+      "artistIds": [
+        "group_ateez"
+      ],
+      "albumId": "album_curated_golden",
+      "releaseDate": "2026-06-26",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e027e77585ffef632e51313b3e0",
+      "spotifyUrl": "https://open.spotify.com/track/55UDXtbNJBAdTdUdbRu8T3",
+      "description": "",
+      "isBside": false,
+      "isOST": false,
+      "musicVideoId": "musicVideo_curated_golden"
+    },
+    {
+      "id": "song_curated_v8",
+      "title": "singasong",
+      "artistIds": [
+        "group_v8"
+      ],
+      "albumId": "album_curated_v8",
+      "releaseDate": "2026-06-29",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02b6e41dbf924b820c20644bf2",
+      "spotifyUrl": "https://open.spotify.com/track/1uDVTuH0e2XaMPsX3yox1T",
+      "description": "",
+      "isBside": false,
+      "isOST": false,
+      "musicVideoId": "musicVideo_curated_v8"
+    },
+    {
+      "id": "song_curated_made",
+      "title": "Gimme Dat Love",
+      "artistIds": [
+        "group_idle"
+      ],
+      "albumId": "album_curated_made",
+      "releaseDate": "2026-07-06",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02068f50412a462f651a95dbcb",
+      "spotifyUrl": "https://open.spotify.com/track/1wE6dqzjRFAxAV0rCnEpa5",
+      "description": "",
+      "isBside": false,
+      "isOST": false,
+      "musicVideoId": "musicVideo_curated_made"
+    },
+    {
+      "id": "song_curated_deep",
+      "title": "Deep Dive",
+      "artistIds": [
+        "group_alice_syndrome"
+      ],
+      "albumId": "album_curated_deep",
+      "releaseDate": "2026-07-25",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02256814c4f9a5e7005e910901",
+      "spotifyUrl": "https://open.spotify.com/track/2BWqnsiMhGNpNa9NGLv9VC",
+      "description": "Debut single by Alice Syndrome.",
+      "isBside": false,
+      "isOST": false,
+      "musicVideoId": "musicVideo_curated_deep"
+    },
+    {
+      "id": "song_curated_bloom",
+      "title": "See you in hell",
+      "artistIds": [
+        "idol_curated_yves"
+      ],
+      "albumId": "album_curated_bloom",
+      "releaseDate": "2025-01-17",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0202a21855a4d35f53f8869842",
+      "spotifyUrl": "https://open.spotify.com/track/0ho6WKE45zywTVph0deBpq",
+      "description": "Bonus track on I Did: Bloom (Deluxe).",
+      "isBside": true,
+      "isOST": false,
+      "videoUrl": "https://www.youtube.com/watch?v=HBoxC4fuzO0"
+    },
+    {
+      "id": "song_curated_core",
+      "title": "O.R.B (Obviously Reads Bro)",
+      "artistIds": [
+        "group_xg"
+      ],
+      "albumId": "album_curated_core",
+      "releaseDate": "2026-01-23",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0224272a7f97cf5b5f8fcb60e0",
+      "spotifyUrl": "https://open.spotify.com/track/4q5NYbemaxM9UaIksTraNW",
+      "description": "",
+      "isBside": false,
+      "isOST": false,
+      "musicVideoId": "musicVideo_curated_core"
+    },
+    {
+      "id": "song_curated_kick",
+      "title": "Eye-Poppin’",
+      "artistIds": [
+        "group_kickflip"
+      ],
+      "albumId": "album_curated_kick",
+      "releaseDate": "2026-04-06",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e023618bfb6c692f98762b0b8ae",
+      "spotifyUrl": "https://open.spotify.com/track/6Pv2Cowet3sAcKbGrcgHm0",
+      "description": "",
+      "isBside": false,
+      "isOST": false,
+      "musicVideoId": "musicVideo_curated_kick"
+    },
+    {
+      "id": "song_curated_pretty",
+      "title": "Pretty Girl",
+      "artistIds": [
+        "group_rescene"
+      ],
+      "albumId": "album_curated_pretty",
+      "releaseDate": "2026-07-08",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0277d32118586f2e1053262fce",
+      "spotifyUrl": "https://open.spotify.com/track/26GehcyfHwgzfS0ok9yDYk",
+      "description": "RESCENE’s remake of the KARA song.",
+      "isBside": false,
+      "isOST": false,
+      "musicVideoId": "musicVideo_curated_pretty"
+    },
+    {
+      "id": "song_curated_crown-playlist",
+      "title": "EVERGLOW",
+      "artistIds": [
+        "idol_curated_woodz"
+      ],
+      "albumId": "album_curated_crown",
+      "releaseDate": "2026-04-25",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e026717b0ce699044787c5d6ff3",
+      "spotifyUrl": "https://open.spotify.com/track/2lQCNU00ySM4FJUbddbMUr",
+      "description": "Perfect Crown original soundtrack, Part 6.",
+      "isBside": false,
+      "isOST": true,
+      "musicVideoId": "musicVideo_curated_crown-playlist"
+    },
+    {
+      "id": "song_curated_archive",
+      "title": "CINEMA",
+      "artistIds": [
+        "idol_curated_woodz"
+      ],
+      "albumId": "album_curated_archive",
+      "releaseDate": "2026-03-04",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02581f90eb883308fbbdc3eab7",
+      "spotifyUrl": "https://open.spotify.com/track/0QgDdreG91YZdh59ToleU9",
+      "description": "Track from Archive. 1.",
+      "isBside": false,
+      "isOST": false
+    },
+    {
+      "id": "song_curated_evan-playlist",
+      "title": "Death of Me",
+      "artistIds": [
+        "idol_curated_evan"
+      ],
+      "albumId": "album_curated_evan",
+      "releaseDate": "2026-09-07",
+      "coverImage": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0274d28174d1da1e29394b85a1",
+      "spotifyUrl": "https://open.spotify.com/track/7fguLMcnTfPK8qSKGNMTPF",
+      "description": "Title track from EVAN’s first mini album.",
+      "isBside": false,
+      "isOST": false
+    },
+    {
+      "id": "song_curated_why",
+      "title": "Pop Off Pop Off",
+      "artistIds": [
+        "group_kiiikiii"
+      ],
+      "albumId": "album_curated_why",
+      "releaseDate": "2026-08-10",
+      "coverImage": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e022e6090052314604f93f1ebe4",
+      "spotifyUrl": "https://open.spotify.com/track/3iHzvU39BS03PD0zpNa19b",
+      "description": "",
+      "isBside": true,
+      "isOST": false,
+      "musicVideoId": "musicVideo_curated_why"
+    }
+  ],
+  "musicVideos": [
+    {
+      "id": "musicVideo_curated_dead",
+      "title": "Xdinary Heroes \"Voyager\" M/V",
+      "songId": "song_curated_dead",
+      "releaseDate": "2026-04-17",
+      "videoUrl": "https://www.youtube.com/watch?v=ZeNOs_7kqaw",
+      "thumbnail": "https://i.ytimg.com/vi/ZeNOs_7kqaw/hqdefault.jpg",
+      "description": "Directed by SUIKO (Koinrush)."
+    },
+    {
+      "id": "musicVideo_curated_ride",
+      "title": "EVAN (에반) 'Ride or Die' Official MV",
+      "songId": "song_curated_ride",
+      "releaseDate": "2026-06-22",
+      "videoUrl": "https://www.youtube.com/watch?v=CsGENgLpyaw",
+      "thumbnail": "https://i.ytimg.com/vi/CsGENgLpyaw/hqdefault.jpg",
+      "description": ""
+    },
+    {
+      "id": "musicVideo_curated_blue",
+      "title": "NMIXX(엔믹스) “Blue Valentine” M/V",
+      "songId": "song_notion_blue_valentine_nmixx",
+      "releaseDate": "2025-10-13",
+      "videoUrl": "https://www.youtube.com/watch?v=EmeW6li6bbo",
+      "thumbnail": "https://i.ytimg.com/vi/EmeW6li6bbo/hqdefault.jpg",
+      "description": ""
+    },
+    {
+      "id": "musicVideo_curated_serenade",
+      "title": "도겸X승관 (SEVENTEEN) 'Blue' Official MV (Cinema Ver.)",
+      "songId": "song_curated_serenade",
+      "releaseDate": "2026-01-12",
+      "videoUrl": "https://www.youtube.com/watch?v=N9X1o0q4aIc",
+      "thumbnail": "https://i.ytimg.com/vi/N9X1o0q4aIc/hqdefault.jpg",
+      "description": ""
+    },
+    {
+      "id": "musicVideo_curated_adore",
+      "title": "NMIXX(엔믹스) “ADORE U” Track Video",
+      "songId": "song_curated_adore",
+      "releaseDate": "2025-10-13",
+      "videoUrl": "https://www.youtube.com/watch?v=gUSdNGgO7wE",
+      "thumbnail": "https://i.ytimg.com/vi/gUSdNGgO7wE/hqdefault.jpg",
+      "description": ""
+    },
+    {
+      "id": "musicVideo_curated_shot",
+      "title": "LNGSHOT - 'Never Let Go' Visualizer",
+      "songId": "song_curated_shot",
+      "releaseDate": "2026-01-13",
+      "videoUrl": "https://www.youtube.com/watch?v=UvdsWrRTt-M",
+      "thumbnail": "https://i.ytimg.com/vi/UvdsWrRTt-M/hqdefault.jpg",
+      "description": ""
+    },
+    {
+      "id": "musicVideo_curated_lxve",
+      "title": "Xdinary Heroes \"Lost and Found\" M/V",
+      "songId": "song_curated_lxve",
+      "releaseDate": "2025-10-31",
+      "videoUrl": "https://www.youtube.com/watch?v=dW0X_xIrwh0",
+      "thumbnail": "https://i.ytimg.com/vi/dW0X_xIrwh0/hqdefault.jpg",
+      "description": ""
+    },
+    {
+      "id": "musicVideo_curated_lemon",
+      "title": "aespa 에스파 'LEMONADE' MV",
+      "songId": "song_curated_lemon",
+      "releaseDate": "2026-05-29",
+      "videoUrl": "https://www.youtube.com/watch?v=83C3TZ4Zm_o",
+      "thumbnail": "https://i.ytimg.com/vi/83C3TZ4Zm_o/hqdefault.jpg",
+      "description": ""
+    },
+    {
+      "id": "musicVideo_curated_kiss",
+      "title": "aespa エスパ 'KISS N TELL' MV",
+      "songId": "song_curated_kiss",
+      "releaseDate": "2026-07-23",
+      "videoUrl": "https://www.youtube.com/watch?v=inxzQt78lOk",
+      "thumbnail": "https://i.ytimg.com/vi/inxzQt78lOk/hqdefault.jpg",
+      "description": ""
+    },
+    {
+      "id": "musicVideo_curated_wav",
+      "title": "TREASURE - ‘IF I’ M/V",
+      "songId": "song_curated_wav",
+      "releaseDate": "2026-06-01",
+      "videoUrl": "https://www.youtube.com/watch?v=QERKD90hG98",
+      "thumbnail": "https://i.ytimg.com/vi/QERKD90hG98/hqdefault.jpg",
+      "description": ""
+    },
+    {
+      "id": "musicVideo_curated_golden",
+      "title": "ATEEZ(에이티즈) - 'BAD' Official MV",
+      "songId": "song_curated_golden",
+      "releaseDate": "2026-06-26",
+      "videoUrl": "https://www.youtube.com/watch?v=-q_S27LbNKU",
+      "thumbnail": "https://i.ytimg.com/vi/-q_S27LbNKU/hqdefault.jpg",
+      "description": ""
+    },
+    {
+      "id": "musicVideo_curated_v8",
+      "title": "𝗩𝟴 'singasong' Official MV",
+      "songId": "song_curated_v8",
+      "releaseDate": "2026-06-29",
+      "videoUrl": "https://www.youtube.com/watch?v=pBpr9TnhhkE",
+      "thumbnail": "https://i.ytimg.com/vi/pBpr9TnhhkE/hqdefault.jpg",
+      "description": ""
+    },
+    {
+      "id": "musicVideo_curated_made",
+      "title": "i-dle (아이들) 'Gimme Dat Love' Official Music Video",
+      "songId": "song_curated_made",
+      "releaseDate": "2026-07-06",
+      "videoUrl": "https://www.youtube.com/watch?v=FFjDEkZg-54",
+      "thumbnail": "https://i.ytimg.com/vi/FFjDEkZg-54/hqdefault.jpg",
+      "description": ""
+    },
+    {
+      "id": "musicVideo_curated_deep",
+      "title": "Alice Syndrome (앨리스신드롬) 'Deep Dive' Official M/V",
+      "songId": "song_curated_deep",
+      "releaseDate": "2026-07-25",
+      "videoUrl": "https://www.youtube.com/watch?v=lR1t5iheb9o",
+      "thumbnail": "https://i.ytimg.com/vi/lR1t5iheb9o/hqdefault.jpg",
+      "description": ""
+    },
+    {
+      "id": "musicVideo_curated_core",
+      "title": "XG - O.R.B (Obviously Reads Bro) Official Music Video",
+      "songId": "song_curated_core",
+      "releaseDate": "2026-08-24",
+      "videoUrl": "https://www.youtube.com/watch?v=9iK95Ez-Xto",
+      "thumbnail": "https://i.ytimg.com/vi/9iK95Ez-Xto/hqdefault.jpg",
+      "description": ""
+    },
+    {
+      "id": "musicVideo_curated_kick",
+      "title": "KickFlip(킥플립) \"눈에 거슬리고 싶어 (Eye-Poppin’)\" M/V",
+      "songId": "song_curated_kick",
+      "releaseDate": "2026-04-06",
+      "videoUrl": "https://www.youtube.com/watch?v=i5S7DBQnqP0",
+      "thumbnail": "https://i.ytimg.com/vi/i5S7DBQnqP0/hqdefault.jpg",
+      "description": ""
+    },
+    {
+      "id": "musicVideo_curated_pretty",
+      "title": "RESCENE (리센느) 'Pretty Girl' Special Video",
+      "songId": "song_curated_pretty",
+      "releaseDate": "2026-07-08",
+      "videoUrl": "https://www.youtube.com/watch?v=qZlu2j2SiBA",
+      "thumbnail": "https://i.ytimg.com/vi/qZlu2j2SiBA/hqdefault.jpg",
+      "description": ""
+    },
+    {
+      "id": "musicVideo_curated_crown-playlist",
+      "title": "[MV] WOODZ _ EVERGLOW(Perfect Crown(21세기 대군부인) OST Part.6)",
+      "songId": "song_curated_crown-playlist",
+      "releaseDate": "2026-04-25",
+      "videoUrl": "https://www.youtube.com/watch?v=WAoXXfvcFuQ",
+      "thumbnail": "https://i.ytimg.com/vi/WAoXXfvcFuQ/hqdefault.jpg",
+      "description": ""
+    },
+    {
+      "id": "musicVideo_curated_why",
+      "title": "KiiiKiii 키키 'Pop Off Pop Off' MV",
+      "songId": "song_curated_why",
+      "releaseDate": "2026-08-10",
+      "videoUrl": "https://www.youtube.com/watch?v=UsbRoaH6y-Q",
+      "thumbnail": "https://i.ytimg.com/vi/UsbRoaH6y-Q/hqdefault.jpg",
+      "description": ""
+    }
+  ],
+  "performances": [
+    {
+      "id": "performance_curated_blue_live",
+      "eventName": "Blue — 1theK Record Delivery",
+      "artistIds": [
+        "group_dxs"
+      ],
+      "songIds": [
+        "song_curated_serenade"
+      ],
+      "date": "2026-01-25",
+      "eventType": "Live performance",
+      "videoUrl": "https://www.youtube.com/watch?v=cLk2bJMS2KI",
+      "image": "https://i.ytimg.com/vi/cLk2bJMS2KI/hqdefault.jpg",
+      "description": "",
+      "sourceLinks": [
+        {
+          "label": "KBS Open Concert",
+          "url": "https://www.youtube.com/watch?v=sqJWAoNDAoI"
+        }
+      ]
+    },
+    {
+      "id": "performance_curated_ssak_mnet",
+      "eventName": "SSAK — Show Me The Money 12",
+      "artistIds": [
+        "idol_curated_oxynova",
+        "idol_curated_mason",
+        "idol_curated_milli",
+        "idol_curated_foggy",
+        "idol_curated_osun"
+      ],
+      "songIds": [
+        "song_curated_ssak"
+      ],
+      "date": "2026-03-05",
+      "eventType": "Live performance",
+      "videoUrl": "https://www.youtube.com/watch?v=VJx_XALi2kA",
+      "image": "https://i.ytimg.com/vi/VJx_XALi2kA/hqdefault.jpg",
+      "description": ""
+    },
+    {
+      "id": "performance_curated_bad_choreo",
+      "eventName": "BAD — Dance Practice (FIX Ver.)",
+      "artistIds": [
+        "group_ateez"
+      ],
+      "songIds": [
+        "song_curated_golden"
+      ],
+      "date": "2026-06-27",
+      "eventType": "Choreography",
+      "videoUrl": "https://www.youtube.com/watch?v=ke0UrNoe7-k",
+      "image": "https://i.ytimg.com/vi/ke0UrNoe7-k/hqdefault.jpg",
+      "description": "",
+      "sourceLinks": [
+        {
+          "label": "Moving version",
+          "url": "https://www.youtube.com/watch?v=dTK1EU3nUf4"
+        }
+      ]
+    },
+    {
+      "id": "performance_curated_bad_stage",
+      "eventName": "BAD — The Kelly Clarkson Show",
+      "artistIds": [
+        "group_ateez"
+      ],
+      "songIds": [
+        "song_curated_golden"
+      ],
+      "date": "2026-08-02",
+      "eventType": "Live performance",
+      "videoUrl": "https://www.youtube.com/watch?v=eB-IK2wPWzw",
+      "image": "https://i.ytimg.com/vi/eB-IK2wPWzw/hqdefault.jpg",
+      "description": ""
+    },
+    {
+      "id": "performance_curated_cinema",
+      "eventName": "CINEMA — WOODZ Preview Concert: index_00",
+      "artistIds": [
+        "idol_curated_woodz"
+      ],
+      "songIds": [
+        "song_curated_archive"
+      ],
+      "date": "2026-02-13",
+      "eventType": "Live performance",
+      "videoUrl": "https://www.youtube.com/watch?v=N_eqwatYCv0",
+      "image": "https://i.ytimg.com/vi/N_eqwatYCv0/hqdefault.jpg",
+      "description": "",
+      "sourceLinks": [
+        {
+          "label": "IU’s Palette",
+          "url": "https://www.youtube.com/watch?v=hxTsnRBdRjM"
+        }
+      ]
+    },
+    {
+      "id": "performance_curated_yves_live",
+      "eventName": "See you in hell — Live from Vevo Studios",
+      "artistIds": [
+        "idol_curated_yves"
+      ],
+      "songIds": [
+        "song_curated_bloom"
+      ],
+      "date": "2025-03-06",
+      "eventType": "Live performance",
+      "videoUrl": "https://www.youtube.com/watch?v=bBPNqn2PhFg",
+      "image": "https://i.ytimg.com/vi/bBPNqn2PhFg/hqdefault.jpg",
+      "description": ""
+    },
+    {
+      "id": "performance_curated_death",
+      "eventName": "Death of Me — Official Performance Video",
+      "artistIds": [
+        "idol_curated_evan"
+      ],
+      "songIds": [
+        "song_curated_evan-playlist"
+      ],
+      "date": "2026-09-14",
+      "eventType": "Performance video",
+      "videoUrl": "https://www.youtube.com/watch?v=E0JO9AaJHRE",
+      "image": "https://i.ytimg.com/vi/E0JO9AaJHRE/hqdefault.jpg",
+      "description": "",
+      "sourceLinks": [
+        {
+          "label": "Genius Open Mic",
+          "url": "https://www.youtube.com/watch?v=1IQ8oBdyzCg"
+        }
+      ]
+    }
+  ],
+  "outfits": [
+    {
+      "id": "outfit_curated_pop_off",
+      "title": "Pop Off Pop Off",
+      "groupId": "group_kiiikiii",
+      "songId": "song_curated_why",
+      "musicVideoId": "musicVideo_curated_why",
+      "image": "https://i.ytimg.com/vi/UsbRoaH6y-Q/hqdefault.jpg",
+      "description": "KiiiKiii’s summer Y2K styling from the WhyKiiiKiii era.",
+      "sourceLinks": [
+        {
+          "label": "1theK On the Spot",
+          "url": "https://www.youtube.com/watch?v=Zt939FWYipg"
+        }
+      ]
+    }
+  ],
+  "dramas": [
+    {
+      "id": "drama_curated_take_a_hike",
+      "title": "Take a Hike!",
+      "format": "variety",
+      "status": "released",
+      "releaseDate": "2026-08-18",
+      "episodes": 10,
+      "network": "Netflix",
+      "actorIds": [
+        "idol_curated_garden",
+        "idol_curated_dowoon",
+        "idol_curated_chaemin",
+        "idol_curated_tarzzan"
+      ],
+      "image": "https://i.ytimg.com/vi/OFE01FTVIEE/hqdefault.jpg",
+      "videoUrl": "https://www.youtube.com/watch?v=OFE01FTVIEE",
+      "website": "https://www.netflix.com/title/82647760",
+      "description": "A Korean variety series following four entertainers as they tackle a series of hikes together."
+    }
+  ],
+  "memberships": [
+    {
+      "id": "membership_curated_dk",
+      "idolId": "idol_dk_3888971e",
+      "groupId": "group_dxs",
+      "status": "subunit"
+    },
+    {
+      "id": "membership_curated_seungkwan",
+      "idolId": "idol_seungkwan_3888971e",
+      "groupId": "group_dxs",
+      "status": "subunit"
+    },
+    {
+      "id": "membership_curated_the8",
+      "idolId": "idol_the_8_3888971e",
+      "groupId": "group_v8",
+      "status": "subunit"
+    },
+    {
+      "id": "membership_curated_vernon",
+      "idolId": "idol_vernon_3888971e",
+      "groupId": "group_v8",
+      "status": "subunit"
+    }
+  ]
+}

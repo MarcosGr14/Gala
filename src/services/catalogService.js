@@ -75,6 +75,8 @@ export function validateRecord(type, record, index, strict = true) {
       }
     }
   }
+  if (strict && type === "outfit" && !record.idolId && !record.groupId)
+    throw new Error("Choose an idol or group for this outfit.");
   if (
     type === "season" &&
     (!Number.isInteger(record.year) || record.year < 2024 || record.year > 9999)
