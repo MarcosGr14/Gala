@@ -21,8 +21,8 @@ results and catalog from the dedicated `gala-archive` D1 database. Admin opens
 the sign-in form on the same site. The existing GitHub Pages address forwards
 visitors to Cloudflare, preserving links to profiles and editions.
 
-Build the live site with `npm run build:unified` and deploy using
-`wrangler.gala-unified.jsonc`. Set the `GALA_ADMIN_DIGEST` Worker secret to the
+The root `wrangler.jsonc` builds and deploys the live site with
+`npm run build:unified`. Set the `GALA_ADMIN_DIGEST` Worker secret to the
 lowercase SHA-256 digest of the administrator key. Public requests receive the
 catalog and winners. The full archive, audit history and writes require a
 signed administrator session. The authenticated browser keeps a local cache
