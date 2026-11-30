@@ -36,6 +36,7 @@ Keep using the same browser and URL (including hostname and port) to access your
 - Gala has a year selector and a keyboard-accessible presentation (left / right arrows, Escape to exit).
 - Admin provides focused creation forms and a searchable collection editor. Archive/unarchive preserves IDs, relations and award history.
 - Register Award searches categories and winners. Create missing winners inside the dialog without losing the current season/category or selected winners.
+- Song winners must have a release date in the selected gala year or the year before and no wins in earlier galas. Existing winners can be retained when editing their original result.
 - Actors and actresses use artist profiles with acting credits, agency representation, and dedicated award eligibility. Dramas, series and films have separate records with cast, production companies and release details.
 - Add photos through the image URL fields. Missing or unavailable images receive a monogram, not a broken image.
 - Song forms can search YouTube or import a shared YouTube Music link. MusicBrainz can enrich a matching track with artist, album, release date and cover art; missing albums are created with the song, and the YouTube video is linked in the same save. Drama and actor forms can search TMDB. Imported details can be reviewed before saving; API keys stay in the current browser session and are not included in backups.

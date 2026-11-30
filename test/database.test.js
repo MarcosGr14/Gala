@@ -23,6 +23,47 @@ async function artist() {
   return saveRecord("idol", { stageName: "A", gender: "male" }, database);
 }
 describe("Database writes", () => {
+  it("accepts songs from the selected gala year and the year before", async () => {
+    const season = await saveRecord("season", { year: 2027, title: "Gala 2027" }, database);
+    const register = async (releaseDate) => {
+      const song = await saveRecord("song", { title: "A song", releaseDate }, database);
+      return saveAward({
+        seasonId: season.id,
+        categoryId: releaseDate === "2027-12-31" ? "cat_best_b_side" : "cat_daesang_soty",
+        winners: [{ id: song.id, type: "song" }],
+      }, database);
+    };
+    await expect(register("2025-12-31")).rejects.toThrow(/2026 or 2027/);
+    await expect(register("2028-01-01")).rejects.toThrow(/2026 or 2027/);
+    await expect(register("")).rejects.toThrow(/release date/);
+    await expect(register("2026-01-01")).resolves.toMatchObject({ seasonId: season.id });
+    await expect(register("2027-12-31")).resolves.toMatchObject({ seasonId: season.id });
+  });
+
+  it("blocks previous winners across categories while preserving recorded results", async () => {
+    const song = await saveRecord("song", { title: "Returning song", releaseDate: "2024-12-31" }, database);
+    const input = {
+      seasonId: "season_2024",
+      categoryId: "cat_daesang_soty",
+      winnerType: "song",
+      winnerIds: [song.id],
+    };
+    // Older backups can represent winners using IDs without typed references.
+    await database.awardResults.add({ ...input, id: "legacy-song-award" });
+    const otherCategory = { ...input, categoryId: "cat_best_b_side" };
+    await expect(saveAward({ ...otherCategory, seasonId: "season_2025" }, database))
+      .rejects.toThrow(/earlier season/);
+    await expect(saveAward(otherCategory, database)).resolves.toMatchObject({ winnerIds: [song.id] });
+
+    await saveRecord("song", { ...song, releaseDate: "" }, database);
+    const backup = await createBackup(database);
+    expect(prepareBackup(backup).data.awardResults).toEqual(backup.awardResults);
+    await expect(saveAward({ ...input, id: "legacy-song-award" }, database))
+      .resolves.toMatchObject({ winnerIds: [song.id] });
+    await expect(saveAward({ ...input, id: "legacy-song-award", seasonId: "season_2025" }, database))
+      .rejects.toThrow(/earlier season/);
+  });
+
   it("records dramas, linked cast and production teams, and eligible acting awards", async () => {
     const agency = await saveRecord("agency", { name: "Studio Example", type: "company" }, database);
     const actor = await saveRecord("idol", {

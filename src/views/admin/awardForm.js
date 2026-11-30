@@ -5,7 +5,7 @@ import {
   winnerRefs,
 } from "../../services/entityService.js";
 import { saveAward } from "../../services/awardService.js";
-import { validateAward } from "../../services/awardValidation.js";
+import { songEligibilityForAward } from "../../services/awardValidation.js";
 import { ENTITY_TABLES } from "../../data/catalog.js";
 import { autocomplete } from "../../components/autocomplete.js";
 import { modal, toast, awardCard } from "../../components/ui.js";
@@ -46,6 +46,15 @@ export async function openAwardForm(existing = null, onSaved = () => {}, options
   form.querySelector("[data-category]").append(categoryPicker.element);
   const dynamic = form.querySelector("[data-dynamic]"),
     preview = form.querySelector("[data-preview]");
+  function eligibleItems(types) {
+    const index = createIndex(data);
+    const eligibility = songEligibilityForAward(index, form.elements.seasonId.value, category.id, existing);
+    return pickerItems(types, data).filter((item) => {
+      if (item.entityType === "song") return !eligibility(item);
+      return !category.winnerPersonType || item.entityType !== "idol" ||
+        index.idols.get(item.id)?.personType === category.winnerPersonType;
+    });
+  }
   function input() {
     return {
       ...(existing || {}),
@@ -78,7 +87,7 @@ export async function openAwardForm(existing = null, onSaved = () => {}, options
         slot: input().slot,
       });
   }
-  function renderDynamic() {
+  function renderDynamic(selection = null, slot = null) {
     dynamic.innerHTML = "";
     winners = null;
     preview.innerHTML = "";
@@ -104,7 +113,8 @@ export async function openAwardForm(existing = null, onSaved = () => {}, options
           .join("") +
         "</select>";
       dynamic.append(label);
-      if (existing?.slot) label.querySelector("select").value = existing.slot;
+      if (slot) label.querySelector("select").value = slot;
+      else if (existing?.slot) label.querySelector("select").value = existing.slot;
       else if (options.slot) label.querySelector("select").value = options.slot;
       label.querySelector("select").onchange = renderPreview;
     }
@@ -119,9 +129,20 @@ export async function openAwardForm(existing = null, onSaved = () => {}, options
             ? "Each slot is a separate award result."
             : "Choose one winner.";
     dynamic.append(hint);
+    if (types.includes("song")) {
+      const year = data.seasons.find((season) => season.id === form.elements.seasonId.value)?.year;
+      if (year) {
+        const songHint = document.createElement("p");
+        songHint.className = "small";
+        songHint.textContent = `Songs must have a release date in ${year - 1} or ${year} and no wins in earlier seasons.`;
+        dynamic.append(songHint);
+      }
+    }
+    const items = eligibleItems(types);
+    const eligibleKeys = new Set(items.map((item) => item.entityType + ":" + item.id));
     winners = autocomplete({
       label: "Winners",
-      items: pickerItems(types, data).filter((item) => !category.winnerPersonType || item.entityType !== "idol" || data.idols.find((row) => row.id === item.id)?.personType === category.winnerPersonType),
+      items,
       multiple: true,
       onChange: renderPreview,
     });
@@ -145,17 +166,21 @@ export async function openAwardForm(existing = null, onSaved = () => {}, options
         (button.onclick = async () => {
           await openEntityForm(button.dataset.type, null, async () => {
             data = await loadSnapshot();
-            winners.setItems(pickerItems(types, data).filter((item) => !category.winnerPersonType || item.entityType !== "idol" || data.idols.find((row) => row.id === item.id)?.personType === category.winnerPersonType));
+            if (button.isConnected && winners) winners.setItems(eligibleItems(types));
           }, category.winnerPersonType ? { personType: category.winnerPersonType } : {});
         }),
     );
     dynamic.append(quick);
-    if (existing && existing.categoryId === category.id)
+    if (selection) {
+      winners.setValue(selection.filter((item) => eligibleKeys.has(item.entityType + ":" + item.id)));
+    } else if (existing?.categoryId === category.id && existing.seasonId === form.elements.seasonId.value) {
+      const index = createIndex(data);
       winners.setValue(
         winnerRefs(existing).map((ref) =>
-          resolveFromIndex(ref.type, ref.id, createIndex(data)),
+          resolveFromIndex(ref.type, ref.id, index),
         ),
       );
+    }
     renderPreview();
   }
   if (existing || options.categoryId) {
@@ -169,7 +194,9 @@ export async function openAwardForm(existing = null, onSaved = () => {}, options
     );
     renderDynamic();
   }
-  form.elements.seasonId.onchange = renderPreview;
+  form.elements.seasonId.onchange = () => {
+    renderDynamic(winners?.getValue() || [], input().slot);
+  };
   const dialog = modal(
     existing ? "Edit award result" : "Register an award",
     form,
@@ -179,7 +206,6 @@ export async function openAwardForm(existing = null, onSaved = () => {}, options
     const button = form.querySelector("[type=submit]");
     button.disabled = true;
     try {
-      validateAward(input(), category, createIndex(data));
       await saveAward(input());
       dialog.close();
       toast("Historical result saved.");

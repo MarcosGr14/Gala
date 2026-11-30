@@ -1,4 +1,33 @@
 import { ENTITY_TABLES, STRUCTURES, WINNER_TYPES } from "../data/catalog.js";
+import { winnerRefs } from "./entityService.js";
+
+export function songEligibilityForAward(index, seasonId, categoryId, existing) {
+  const year = index.seasons.get(seasonId)?.year;
+  const existingSongIds = new Set(
+    existing?.seasonId === seasonId && existing.categoryId === categoryId
+      ? winnerRefs(existing).filter((ref) => ref.type === "song").map((ref) => ref.id)
+      : [],
+  );
+  const previousWinners = new Set();
+  for (const award of index.awardResults.values()) {
+    if (index.seasons.get(award.seasonId)?.year < year) {
+      for (const ref of winnerRefs(award)) {
+        if (ref.type === "song") previousWinners.add(ref.id);
+      }
+    }
+  }
+  return (song) => {
+    if (existingSongIds.has(song.id)) return "";
+    if (previousWinners.has(song.id)) return "This song already won in an earlier season.";
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(song.releaseDate || ""))
+      return "Add the song's release date before registering an award.";
+    const releaseYear = Number(song.releaseDate.slice(0, 4));
+    if (releaseYear !== year - 1 && releaseYear !== year)
+      return `Choose a song released in ${year - 1} or ${year}.`;
+    return "";
+  };
+}
+
 export function validateAward(award, category, index) {
   if (!index.seasons.has(award.seasonId))
     throw new Error("Choose an existing season.");

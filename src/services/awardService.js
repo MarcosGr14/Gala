@@ -3,7 +3,7 @@ import { DATA_TABLES } from "../data/catalog.js";
 import { generateId } from "../utils/helpers.js";
 import { loadSnapshot, createIndex, populateAward } from "./entityService.js";
 import { entityStatistics } from "./statistics.js";
-import { validateAward } from "./awardValidation.js";
+import { songEligibilityForAward, validateAward } from "./awardValidation.js";
 import { auditEntry } from "./catalogService.js";
 export function calculateGroupLegacyStats(
   directAwards,
@@ -42,6 +42,13 @@ export async function saveAward(input, database = db) {
       if (input.id && !before) throw new Error("Result no longer exists.");
       const category = index.categories.get(input.categoryId);
       const refs = validateAward(input, category, index);
+      if (refs.some((ref) => ref.type === "song")) {
+        const eligibility = songEligibilityForAward(index, input.seasonId, category.id, before);
+        for (const ref of refs.filter((ref) => ref.type === "song")) {
+          const error = eligibility(index.songs.get(ref.id));
+          if (error) throw new Error(error);
+        }
+      }
       if (
         data.awardResults.some(
           (a) =>
