@@ -18,6 +18,7 @@ import {
   renderIncompleteProfiles,
 } from "./admin/incompleteProfiles.js";
 export function renderAdmin(initialData) {
+  const v2 = document.documentElement.dataset.glVersion === "v2";
   let data = initialData,
     active = "awards",
     incompleteFilter = "",
@@ -54,6 +55,7 @@ export function renderAdmin(initialData) {
         .join(
           "",
         )}<option value="incompleteProfiles">Incomplete idol profiles</option></select></label><label class="search-label">Search<input type="search" data-search placeholder="Find an entry…"></label><label>Order<select data-admin-sort><option value="name">Name A–Z</option><option value="name-desc">Name Z–A</option><option value="gender">Gender / type</option><option value="oldest">Oldest first</option><option value="newest">Newest first</option></select></label><label class="archive-toggle"><input type="checkbox" data-show-archived> Show archived</label></div><div class="actions artist-shortcuts"><button class="button secondary compact" data-artists="idol">Idols</button><button class="button secondary compact" data-artists="group">Groups</button><button class="button secondary compact" data-incomplete>Incomplete profiles</button></div><div data-award-coverage></div><div data-list></div>`,
+    v2 ? "gl-admin" : "",
   );
   const updateIncompleteCount = () => {
     const { profiles } = countIncompleteProfiles(data);

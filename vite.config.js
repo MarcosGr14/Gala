@@ -6,7 +6,7 @@ export default defineConfig(({ mode }) => ({
     name: "canonical-gala-address",
     transformIndexHtml: () => [{
       tag: "script",
-      children: 'if (location.hostname === "marcosgr14.github.io") location.replace("https://gala.marcos-gaitan.workers.dev/" + location.hash);',
+      children: 'if (location.hostname === "marcosgr14.github.io") location.replace("https://gala.marcos-gaitan.workers.dev/" + location.search + location.hash);',
       injectTo: "head-prepend",
     }],
   }] : [],

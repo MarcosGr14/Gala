@@ -1,0 +1,290 @@
+:root[data-gl-version="v2"] {
+  --gl-scrim: rgba(21, 17, 15, .72);
+
+  .button {
+    border-radius: var(--gl-radius-sm);
+    transition: transform var(--gl-t-fast) var(--gl-ease-out);
+  }
+
+  .button:not(.secondary, .danger, .admin-feature .button) {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .button:not(.secondary, .danger, .admin-feature .button)::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: var(--gl-crimson);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--gl-t-base) var(--gl-ease-out);
+  }
+
+  .button:not(.secondary, .danger, .admin-feature .button):hover:not(:disabled)::before {
+    transform: scaleX(1);
+  }
+
+  &[data-theme="light"] .button:not(.secondary, .danger, .admin-feature .button):hover:not(:disabled) {
+    background: var(--gl-control-fill);
+  }
+
+  .button:not(:disabled):active { transform: scale(.97); }
+
+  .button.secondary:hover { border-color: var(--gl-accent-text); }
+
+  .badge {
+    border-radius: var(--gl-radius-pill);
+    line-height: 1.25;
+  }
+
+  .award-card {
+    position: relative;
+    transition: transform var(--gl-t-base) var(--gl-ease-out);
+  }
+
+  .award-card .badge, .gl-winner-content .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gl-space-1);
+    max-width: 100%;
+    color: var(--gl-accent-text);
+    font-size: .65rem;
+    letter-spacing: .10em;
+    overflow-wrap: anywhere;
+  }
+
+  :is(.award-card, .gl-winner-content) .badge svg { width: 13px; height: 13px; flex: 0 0 13px; }
+
+  .award-card:not(.daesang) .badge:hover { background: var(--gl-blush); }
+
+  .award-images {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    overflow-x: auto;
+    scroll-snap-type: inline proximity;
+    background: var(--gl-paper-2);
+  }
+
+  .award-images > a {
+    position: relative;
+    scroll-snap-align: start;
+  }
+
+  .award-images:has(> a:nth-child(4)) > a { flex: 0 0 calc(100% / 3); }
+
+  .award-images > a:focus-visible { outline-offset: -4px; z-index: 1; }
+
+  .award-images .photo { background: var(--gl-rose); }
+
+  .award-images .monogram { color: var(--gl-accent-text); }
+
+  .award-images .photo > img {
+    position: absolute;
+    inset: 0;
+    transition: transform var(--gl-t-base) var(--gl-ease-out);
+  }
+
+  .award-images .photo > .photo-backdrop {
+    object-fit: cover;
+    filter: blur(20px) brightness(.74);
+    transform: scale(1.18);
+  }
+
+  .award-images > a::before,
+  .modal-top::before {
+    content: "";
+    position: absolute;
+    inset: var(--gl-space-2);
+    z-index: 1;
+    pointer-events: none;
+    background: currentColor;
+    mask: url("../../public/brand/crop-marks.svg") center / 100% 100% no-repeat;
+  }
+
+  .award-images > a::before {
+    color: var(--gl-paper-light);
+    opacity: 0;
+    transition: opacity var(--gl-t-fast);
+  }
+
+  .award-images > a::after {
+    content: "View ↗" / "";
+    position: absolute;
+    inset: auto var(--gl-space-3) var(--gl-space-3) auto;
+    padding: var(--gl-space-1) var(--gl-space-2);
+    border-radius: var(--gl-radius-pill);
+    background: var(--gl-stage);
+    color: var(--gl-paper-light);
+    font-size: .65rem;
+    opacity: 0;
+    transition: opacity var(--gl-t-fast);
+    pointer-events: none;
+  }
+
+  .award-images > a:focus-visible::before,
+  .award-images > a:focus-visible::after { opacity: 1; }
+
+  .award-card .card-copy h3 { font-weight: 700; }
+
+  .award-card.daesang {
+    border-color: var(--gl-gold-lo);
+    box-shadow: var(--gl-shadow-gold);
+  }
+
+  .daesang .badge { color: var(--gl-gold-hi); border-color: var(--gl-gold-lo); }
+  .daesang .card-copy h3 { font-style: italic; color: var(--gl-gold-hi); }
+  .daesang .award-images .photo { background: var(--gl-ink-3); }
+  .daesang .award-images .monogram { color: var(--gl-gold-hi); }
+  :is(.daesang, .gl-winner-content) .award-images > a::before { color: var(--gl-gold-hi); opacity: 1; }
+  .award-card.daesang :focus-visible { outline-color: var(--gl-gold-hi); }
+
+  .gala-page .award-card .card-copy {
+    height: 190px;
+    grid-template-rows: auto 2.4em minmax(0, 1fr) 44px;
+  }
+
+  .gl-award-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--gl-space-2);
+  }
+
+  .gl-winner-button {
+    min-height: 44px;
+    padding: var(--gl-space-1) var(--gl-space-3);
+    border: 1px solid var(--gl-gold);
+    border-radius: var(--gl-radius-xs);
+    background: var(--gl-stage);
+    color: var(--gl-gold-hi);
+    font-size: .75rem;
+    font-weight: 700;
+  }
+
+  .gl-winner-content .gl-award-footer:empty { display: none; }
+
+  .gl-winner-button:hover { background: var(--gl-ink-3); }
+
+  .award-form .award-images {
+    aspect-ratio: auto;
+    height: 190px;
+  }
+
+  .presentation-slide .award-images {
+    aspect-ratio: auto;
+    height: clamp(220px, 38dvh, 440px);
+  }
+
+  .modal {
+    border-color: var(--gl-line);
+    border-radius: var(--gl-radius-md);
+    box-shadow: var(--gl-shadow-2);
+  }
+
+  .modal::backdrop {
+    background: var(--gl-scrim);
+    backdrop-filter: blur(6px);
+  }
+
+  .modal-top::before { color: var(--gl-accent-text); }
+  .modal-top .icon-button { flex: 0 0 44px; height: 44px; width: 44px; }
+
+  .modal.gl-winner-modal { background: var(--gl-ink-2); color: var(--gl-paper-light); border-color: var(--gl-gold-lo); }
+  .gl-winner-modal .modal-top::before,
+  .gl-winner-modal .modal-top .icon-button,
+  .presentation .modal-top .icon-button { color: var(--gl-gold-hi); }
+  .gl-winner-modal :focus-visible, .presentation :focus-visible { outline-color: var(--gl-gold-hi); }
+  .gl-winner-modal .modal-top h2 { color: var(--gl-gold-hi); font-style: italic; }
+  .gl-winner-content .card-copy { padding: var(--gl-space-4) 0 0; }
+  .gl-winner-content .card-copy :is(p, .small) { color: var(--gl-on-ink-muted); }
+  .gl-winner-content .card-copy .badge { color: var(--gl-gold-hi); }
+  .gl-winner-content .award-images { max-height: 46dvh; }
+
+  .toast {
+    position: relative;
+    overflow: hidden;
+    padding-block-end: calc(var(--gl-space-4) + 3px);
+    border-inline-start: 3px solid var(--gl-ok);
+    border-radius: var(--gl-radius-sm);
+    background: var(--gl-stage);
+    color: var(--gl-paper-light);
+    box-shadow: var(--gl-shadow-2);
+  }
+
+  .toast.error { border-inline-start-color: var(--gl-crimson-hot); }
+  .toast.info { border-inline-start-color: var(--gl-gold); }
+
+  .empty {
+    border-color: var(--gl-line);
+    border-style: solid;
+  }
+
+  .empty-star {
+    display: inline-grid;
+    place-items: center;
+    width: 54px;
+    height: 62px;
+    border: 1px solid var(--gl-accent-text);
+    border-radius: var(--gl-radius-arch);
+    margin-bottom: var(--gl-space-2);
+  }
+
+  .empty .button { margin-top: var(--gl-space-2); }
+
+  .gl-skeleton-heading, .gl-skeleton .card-grid i {
+    display: block;
+    border-radius: var(--gl-radius-md);
+    background: var(--gl-paper-2);
+  }
+
+  .gl-skeleton-heading {
+    width: min(34rem, 75%);
+    height: clamp(2.5rem, 6vw, 4.5rem);
+    margin-bottom: var(--gl-space-5);
+  }
+
+  .gl-skeleton .card-grid i { aspect-ratio: 4 / 3; }
+  .gl-styleguide > section + section { margin-top: var(--gl-space-7); }
+  .gl-guide-pills { margin-top: var(--gl-space-4); }
+  .gl-guide-pills .badge { background: var(--gl-rose); color: var(--gl-accent-text); }
+  .gl-styleguide .gl-skeleton { min-height: 0; padding: var(--gl-space-5) 0 0; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :root[data-gl-version="v2"] {
+    .award-card:hover { transform: translateY(-4px); box-shadow: var(--gl-shadow-2); }
+    .award-card.daesang:hover { box-shadow: var(--gl-shadow-gold); }
+    .award-images > a:hover::before,
+    .award-images > a:hover::after { opacity: 1; }
+    .award-images > a:hover .photo img:not(.photo-backdrop) { transform: scale(1.04); }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-gl-version="v2"] {
+    .toast { animation: gl-toast-in var(--gl-t-base) var(--gl-ease-out) both; }
+    .toast::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 2px;
+      background: var(--gl-on-ink-muted);
+      transform-origin: left;
+      animation: gl-toast-time 4s linear both;
+    }
+    .gl-skeleton-heading, .gl-skeleton .card-grid i {
+      animation: gl-loading 1.4s ease-in-out 2;
+    }
+  }
+}
+
+@keyframes gl-toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes gl-toast-time { to { transform: scaleX(0); } }
+@keyframes gl-loading { 50% { opacity: .55; } }

@@ -4,13 +4,32 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (() => {
+        if (new URLSearchParams(location.search).get("theme") === "v1") return;
+        let color;
+        try { color = localStorage.getItem("gl_color"); } catch {}
+        document.documentElement.dataset.glVersion = "v2";
+        document.documentElement.dataset.theme = ["light", "dark"].includes(color)
+          ? color
+          : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      })();
+    </script>
     <title>KPop Gala — Hall of Fame</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preconnect" href="https://image-cdn-fa.spotifycdn.com" />
+    <script>
+      (() => {
+        const fonts = document.createElement("link");
+        fonts.rel = "stylesheet";
+        if (document.documentElement.dataset.glVersion !== "v2") {
+          fonts.setAttribute("blocking", "render");
+        }
+        fonts.href = "https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap";
+        document.head.append(fonts);
+      })();
+    </script>
   </head>
   <body>
     <div id="app"></div>

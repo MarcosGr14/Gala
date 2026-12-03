@@ -1,0 +1,72 @@
+.gl-admin {
+  max-width: var(--gl-container);
+  padding-inline: var(--gl-gutter);
+}
+
+.gl-admin .admin-feature {
+  background: var(--gl-paper-2);
+  border: 1px solid var(--gl-line);
+  border-radius: var(--gl-radius-md);
+  color: var(--gl-text);
+}
+
+.gl-admin .admin-feature :is(.eyebrow, .small),
+.gl-admin .admin-feature p:last-child { color: var(--gl-text-2); }
+
+.gl-admin .admin-feature .button {
+  min-height: 44px;
+  border: 1px solid var(--gl-line);
+  background: var(--gl-card);
+  color: var(--gl-text);
+}
+
+.gl-admin .admin-feature [data-award] {
+  border-color: var(--gl-crimson);
+  background: var(--gl-crimson);
+  color: var(--gl-paper-light);
+}
+.gl-admin .admin-feature [data-twice]:hover { background: var(--gl-rose); }
+.gl-admin .admin-feature [data-award]:hover { background: var(--gl-stage); }
+
+.gl-admin .admin-tile {
+  border-radius: var(--gl-radius-sm);
+  padding: var(--gl-space-4);
+  gap: var(--gl-space-2);
+}
+.gl-admin .tile-number { display: none; }
+.gl-admin .admin-tile > span:last-child { color: var(--gl-text-2); }
+
+.gl-admin .toolbar,
+.gl-admin-dialog .toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+}
+
+.gl-admin [data-list] .manage-row,
+.gl-admin [data-list] .admin-artist,
+.gl-admin-dialog .recovery-row {
+  padding-inline: var(--gl-space-3);
+}
+.gl-admin [data-list] :is(.manage-row, .admin-artist):nth-child(even),
+.gl-admin-dialog .recovery-row:nth-child(even) { background: var(--gl-paper-2); }
+
+.gl-admin-dialog :is(label, legend) {
+  font-size: .78rem;
+  font-weight: 700;
+}
+.gl-admin-dialog :is(input, select, textarea):not([type="checkbox"], [type="radio"]) {
+  min-height: 44px;
+}
+.gl-admin-dialog .modal-top::before { content: none; }
+.gl-admin-dialog .modal-top { border-bottom: 1px solid var(--gl-line); }
+.gl-admin-dialog .modal-content { overflow-wrap: anywhere; }
+
+@media (max-width: 700px) {
+  .gl-admin > .toolbar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gl-space-3); }
+  .gl-admin > .toolbar .search-label { grid-column: 1 / -1; grid-row: 1; }
+  .gl-admin .admin-feature { padding: var(--gl-space-4); }
+  .gl-admin .admin-feature .actions { gap: var(--gl-space-2); }
+  .gl-admin-dialog .modal-content { padding: var(--gl-space-3); }
+  .gl-admin-dialog .modal-top { padding: var(--gl-space-3) var(--gl-space-4); }
+}

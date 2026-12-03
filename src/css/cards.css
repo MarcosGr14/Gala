@@ -16,7 +16,7 @@
   object-fit: contain;
 }
 .monogram {
-  font-family: var(--font-display);
+  font-family: var(--gl-font-serif);
   font-size: clamp(2rem, 5vw, 4rem);
   font-style: italic;
   color: #716052;
@@ -24,11 +24,11 @@
 }
 .entity-card,
 .award-card {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
+  border: 1px solid var(--gl-line);
+  border-radius: var(--gl-radius-md);
   overflow: hidden;
-  background: var(--color-surface);
-  box-shadow: var(--shadow-card);
+  background: var(--gl-card);
+  box-shadow: var(--gl-shadow-1);
   min-width: 0;
   transition:
     transform 0.25s,
@@ -36,15 +36,15 @@
 }
 
 .category-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 18px; }
-.category-card { display: flex; flex-direction: column; gap: 12px; min-height: 230px; padding: 22px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--color-surface); color: inherit; text-decoration: none; transition: transform .18s ease, box-shadow .18s ease; }
+.category-card { display: flex; flex-direction: column; gap: 12px; min-height: 230px; padding: 22px; border: 1px solid var(--gl-line); border-radius: var(--gl-radius-md); background: var(--gl-card); color: inherit; text-decoration: none; transition: transform .18s ease, box-shadow .18s ease; }
 .category-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px #20170f12; }
 .category-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.category-card-count, .category-card-leader { color: var(--text-secondary); font-size: .78rem; }
-.category-card h2 { margin: 0; font-family: var(--font-display); font-size: 1.55rem; font-weight: 500; line-height: 1.15; }
-.category-card p { margin: 0; color: var(--text-secondary); font-size: .86rem; }
+.category-card-count, .category-card-leader { color: var(--gl-text-2); font-size: .78rem; }
+.category-card h2 { margin: 0; font-family: var(--gl-font-serif); font-size: 1.55rem; font-weight: 500; line-height: 1.15; }
+.category-card p { margin: 0; color: var(--gl-text-2); font-size: .86rem; }
 .category-card .text-link { margin-top: auto; }
 .category-profile-heading { padding: 22px 0 4px; }
-.category-profile-heading h1 { margin: 0; font-family: var(--font-display); font-size: clamp(2.6rem, 7vw, 5rem); font-weight: 500; line-height: 1.05; }
+.category-profile-heading h1 { margin: 0; font-family: var(--gl-font-serif); font-size: clamp(2.6rem, 7vw, 5rem); font-weight: 500; line-height: 1.05; }
 .category-profile-heading .lede { max-width: 700px; }
 .category-leaderboard { max-width: 900px; }
 .category-award-link, .category-award-title { color: inherit; text-decoration: none; }
@@ -69,7 +69,7 @@
   margin: 12px 0 8px;
 }
 .card-copy .eyebrow {
-  color: var(--text-secondary);
+  color: var(--gl-text-2);
   font-size: 0.6rem;
   display: block;
 }
@@ -78,7 +78,7 @@
 }
 .card-copy p {
   margin-bottom: 0;
-  color: var(--text-secondary);
+  color: var(--gl-text-2);
   font-size: 0.84rem;
 }
 .card-copy a:hover {
@@ -98,14 +98,14 @@
   width: 100%;
 }
 .award-card .badge {
-  color: var(--color-primary);
+  color: var(--gl-accent-text);
   border: 0;
   background: #f5e6eb;
   font-size: 0.57rem;
 }
 .award-card.daesang {
-  background: var(--color-daesang-bg);
-  color: var(--color-daesang-text);
+  background: var(--gl-ink-2);
+  color: var(--gl-paper-light);
   border-color: #625234;
   box-shadow: 0 12px 35px #5c4b2115;
 }
@@ -159,15 +159,15 @@
   padding: 28px;
 }
 .daesang .card-copy h3 {
-  font-family: var(--font-display);
+  font-family: var(--gl-font-serif);
   font-size: 1.75rem;
   font-weight: 500;
-  color: var(--color-daesang-accent);
+  color: var(--gl-gold);
 }
 .daesang .badge {
   background: none;
   border: 1px solid #9b8052;
-  color: var(--color-daesang-accent);
+  color: var(--gl-gold);
 }
 .daesang .card-copy p,
 .daesang .small {
@@ -184,9 +184,9 @@
   display: flex;
   align-items: center;
   gap: 20px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--gl-line);
   border-radius: 12px;
-  background: var(--color-surface);
+  background: var(--gl-card);
 }
 .feature:nth-child(2) {
   background: #efe9f3;
@@ -201,7 +201,7 @@
   font-size: 30px;
 }
 .feature h3 {
-  font-family: var(--font-display);
+  font-family: var(--gl-font-serif);
   font-size: 1.35rem;
   font-weight: 500;
   margin: 0 0 4px;
@@ -209,21 +209,21 @@
 .feature .eyebrow {
   font-size: 0.58rem;
   margin-bottom: 7px;
-  color: var(--color-primary);
+  color: var(--gl-accent-text);
 }
 .feature div > span {
   font-size: 0.75rem;
-  color: var(--text-secondary);
+  color: var(--gl-text-2);
 }
 .feature > span:last-child {
   margin-left: auto;
 }
 .feature-star {
   font-size: 48px;
-  color: var(--color-primary);
+  color: var(--gl-accent-text);
 }
 .leaderboard {
-  border: 1px solid var(--border);
+  border: 1px solid var(--gl-line);
   border-radius: 12px;
   overflow: hidden;
 }
@@ -232,8 +232,8 @@
   align-items: center;
   gap: 24px;
   padding: 22px 28px;
-  border-bottom: 1px solid var(--border);
-  background: var(--color-surface);
+  border-bottom: 1px solid var(--gl-line);
+  background: var(--gl-card);
 }
 .rank-row:last-child {
   border: 0;
@@ -242,7 +242,7 @@
   background: #f1ede6;
 }
 .rank-number {
-  font-family: var(--font-display);
+  font-family: var(--gl-font-serif);
   font-size: 1.5rem;
   width: 42px;
   color: #948b80;
@@ -266,7 +266,7 @@
 }
 .rank-name .eyebrow {
   font-size: 0.55rem;
-  color: var(--text-secondary);
+  color: var(--gl-text-2);
 }
 .rank-value {
   text-align: right;
@@ -275,11 +275,11 @@
 }
 .rank-value strong {
   font-size: 1.9rem;
-  font-family: var(--font-display);
+  font-family: var(--gl-font-serif);
 }
 .rank-value span {
   font-size: 0.65rem;
-  color: var(--text-secondary);
+  color: var(--gl-text-2);
 }
 .rank-first {
   background: #f0e8d8;
@@ -362,9 +362,9 @@
 .photo-preview-frame {
   height: clamp(170px, 34vh, 340px);
   overflow: hidden;
-  border: 1px solid var(--border);
+  border: 1px solid var(--gl-line);
   border-radius: 12px;
-  background: var(--color-surface);
+  background: var(--gl-card);
 }
 .photo-preview-frame img {
   width: 100%;
@@ -379,7 +379,7 @@
 }
 .photo-adjust-preview p {
   margin: 10px 0 0;
-  color: var(--text-secondary);
+  color: var(--gl-text-2);
   font-size: .8rem;
 }
 .entity-form label:has(input[type="range"]) {
@@ -393,7 +393,7 @@
   padding: 0;
 }
 .entity-form label output {
-  color: var(--text-secondary);
+  color: var(--gl-text-2);
   font-size: .8rem;
 }
 @media (max-width: 700px) {

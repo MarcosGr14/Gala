@@ -1,0 +1,126 @@
+:root[data-gl-version="v2"] {
+  --gl-paper: #f6f1e9;
+  --gl-paper-2: #efe8dc;
+  --gl-card: #fffdf9;
+  --gl-ink-2: #231d19;
+  --gl-ink-3: #3a322c;
+  --gl-crimson: #a3122f;
+  --gl-crimson-hot: #d1264a;
+  --gl-rose: #f4cdd6;
+  --gl-blush: #fbe9ec;
+  --gl-gold: #c9a24b;
+  --gl-gold-hi: #f0d48a;
+  --gl-gold-lo: #8f6f25;
+  --gl-teal: #0f3f40;
+  --gl-teal-soft: #dcebe6;
+  --gl-text: #1b1613;
+  --gl-text-2: #5e544c;
+  --gl-line: #e1d8ca;
+  --gl-ok: #2e7d5b;
+  --gl-warn: #b7791f;
+  --gl-paper-light: #f6f1e9;
+  --gl-on-ink-muted: #d6c9b9;
+  --gl-stage: #15110f;
+  --gl-stage-line: #5d5045;
+  --gl-accent-text: var(--gl-crimson);
+  --gl-focus: var(--gl-crimson-hot);
+  --gl-control-fill: var(--gl-stage);
+  --gl-control-text: var(--gl-paper-light);
+  --gl-fade-ink: linear-gradient(to top, rgba(21,17,15,.88), rgba(21,17,15,0));
+  --gl-curtain: linear-gradient(180deg, #a3122f 0%, #6e0b20 100%);
+
+  --gl-space-1: 4px;
+  --gl-space-2: 8px;
+  --gl-space-3: 12px;
+  --gl-space-4: 16px;
+  --gl-space-5: 24px;
+  --gl-space-6: 32px;
+  --gl-space-7: 48px;
+  --gl-space-9: 96px;
+  --gl-radius-xs: 6px;
+  --gl-radius-sm: 10px;
+  --gl-radius-md: 16px;
+  --gl-radius-lg: 24px;
+  --gl-radius-arch: 999px 999px 24px 24px;
+  --gl-radius-pill: 999px;
+  --gl-shadow-1: 0 1px 2px rgba(21,17,15,.06), 0 4px 14px rgba(21,17,15,.05);
+  --gl-shadow-2: 0 10px 30px rgba(60,30,20,.12);
+  --gl-shadow-gold: 0 0 0 1px rgba(201,162,75,.5), 0 14px 40px rgba(201,162,75,.18);
+
+  --gl-container: 1260px;
+  --gl-gutter: clamp(20px, 5vw, 72px);
+  --gl-nav-height: 72px;
+  --gl-nav-compact: 60px;
+  --gl-font-display: "Archivo", "Arial Black", system-ui, sans-serif;
+  --gl-font-serif: "Playfair Display", Georgia, serif;
+  --gl-font-ui: "DM Sans", system-ui, Arial, sans-serif;
+  --gl-font-serif-kr: "Noto Serif KR", "Apple SD Gothic Neo", "Malgun Gothic", serif;
+  --gl-fs-small: 14px;
+  --gl-fs-label: 11.5px;
+  --gl-ease-out: cubic-bezier(.16, 1, .3, 1);
+  --gl-ease-io: cubic-bezier(.65, 0, .35, 1);
+  --gl-t-fast: 140ms;
+  --gl-t-base: 260ms;
+  --gl-t-slow: 480ms;
+
+  --gl-coverage-surface: var(--gl-card);
+  color-scheme: light;
+  scroll-padding-top: calc(var(--gl-nav-height) + var(--gl-space-3));
+}
+
+:root[data-gl-version="v2"][data-theme="dark"] {
+  --gl-paper: #110e0d;
+  --gl-paper-2: #181312;
+  --gl-card: #1d1716;
+  --gl-text: #f1eae0;
+  --gl-text-2: #b9aea3;
+  --gl-line: #2e2623;
+  --gl-rose: #3a1a22;
+  --gl-blush: #2a141a;
+  --gl-teal-soft: #1a3934;
+  --gl-accent-text: #ff879e;
+  --gl-focus: #ff879e;
+  --gl-control-fill: var(--gl-paper-light);
+  --gl-control-text: var(--gl-stage);
+  color-scheme: dark;
+}
+
+:root[data-gl-version="v2"] :focus-visible {
+  outline-color: var(--gl-focus);
+}
+
+/* Match inherited text with existing fixed-color surfaces in both palettes. */
+:root[data-gl-version="v2"] {
+  .award-card:not(.daesang) .badge { background: var(--gl-rose); }
+  .feature:nth-child(2), .rank-row:hover, .season-banner { background: var(--gl-paper-2); }
+  .rank-first { background: var(--gl-paper-2); }
+  .rank-number, .rank-first .rank-number, .season-year { color: var(--gl-text-2); }
+  .round-arrow, .empty, :is(input, select, textarea) { border-color: var(--gl-line); }
+  .empty { background: var(--gl-card); }
+  .skip-link { background: var(--gl-card); }
+  .notice { color: var(--gl-stage); }
+  .notice :is(small, .small) { color: var(--gl-stage); }
+  .form-error, .button.danger { color: var(--gl-accent-text); }
+  .button:not(.secondary, .danger, .admin-feature .button) {
+    background: var(--gl-control-fill);
+    border-color: var(--gl-control-fill);
+    color: var(--gl-control-text);
+  }
+  .button:not(.secondary, .danger, .admin-feature .button):hover {
+    background: var(--gl-crimson);
+    border-color: var(--gl-crimson);
+    color: var(--gl-paper-light);
+  }
+  .button.secondary:hover, .admin-tile:hover, .metadata-result:hover,
+  .metadata-result:focus-visible, .suggestion:hover, .suggestion[aria-selected="true"] {
+    background: var(--gl-blush);
+  }
+  .admin-tile, .icon-button { color: var(--gl-text); }
+  .chip { color: var(--gl-text); background: var(--gl-rose); border-color: var(--gl-line); }
+  .coverage-badge:not(.complete, .partial, .missing) { background: var(--gl-paper-2); }
+  input::placeholder { color: var(--gl-text-2); }
+}
+
+:root[data-gl-version="v2"][data-theme="dark"] {
+  .button.danger:hover { background: var(--gl-rose); }
+}

@@ -1,22 +1,20 @@
+/* Default values for the classic layout and before the theme script runs. */
 :root {
-  --color-bg: #f8f6f1;
-  --color-surface: #fffefa;
-  --text-primary: #242325;
-  --text-secondary: #68635f;
-  --color-primary: #a62f55;
-  --color-primary-hover: #872443;
-  --color-secondary: #56446a;
-  --pink: #efbbcf;
-  --cyan: #c4e7e4;
-  --violet: #dcd3eb;
-  --yellow: #f1e1a1;
-  --color-daesang-bg: #24231f;
-  --color-daesang-text: #fff5dc;
-  --color-daesang-accent: #dbbd7b;
-  --border: #e1dcd4;
-  --font-body: "DM Sans", Arial, sans-serif;
-  --font-display: "Playfair Display", Georgia, serif;
-  --radius-card: 14px;
-  --shadow-card: 0 10px 30px #24232508;
-  --nav-height: 90px;
+  --gl-paper: #f8f6f1;
+  --gl-card: #fffefa;
+  --gl-text: #242325;
+  --gl-text-2: #68635f;
+  --gl-accent-text: #a62f55;
+  --gl-teal-soft: #c4e7e4;
+  --gl-gold-hi: #f1e1a1;
+  --gl-ink-2: #24231f;
+  --gl-paper-light: #fff5dc;
+  --gl-gold: #dbbd7b;
+  --gl-line: #e1dcd4;
+  --gl-font-ui: "DM Sans", Arial, sans-serif;
+  --gl-font-serif: "Playfair Display", Georgia, serif;
+  --gl-radius-md: 14px;
+  --gl-shadow-1: 0 10px 30px #24232508;
+  --gl-nav-height: 90px;
+  --gl-coverage-surface: #fff;
 }

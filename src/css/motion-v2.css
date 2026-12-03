@@ -1,0 +1,128 @@
+.gl-intro {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: var(--gl-paper-light);
+  overflow: hidden;
+}
+.gl-intro[open] { display: grid; place-items: center; }
+.gl-intro::backdrop { background: transparent; }
+.gl-intro::before,
+.gl-intro::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 50% 0 0;
+  background: var(--gl-curtain);
+  pointer-events: none;
+}
+.gl-intro::after { inset: 0 0 0 50%; }
+.gl-intro > div { font-size: clamp(4rem, 17vw, 12rem); line-height: 1; }
+.gl-intro-skip {
+  position: absolute;
+  inset: auto var(--gl-gutter) var(--gl-space-5) auto;
+  min-height: 44px;
+  color: var(--gl-paper-light);
+  background: var(--gl-stage);
+  border: 1px solid var(--gl-on-ink-muted);
+  border-radius: var(--gl-radius-sm);
+  padding-inline: var(--gl-space-4);
+}
+.gl-intro-skip:focus-visible { outline-color: var(--gl-gold-hi); }
+
+.gl-gold-burst {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 7;
+  pointer-events: none;
+}
+.gl-share-actions .small { flex: 1 1 120px; }
+.gl-share-actions .button.secondary,
+.gl-share-actions .small { color: var(--gl-paper-light); }
+.gl-share-actions .button.secondary { border-color: var(--gl-gold-lo); }
+.gl-share-actions .button.secondary:hover { background: var(--gl-ink-3); }
+.gl-presentation-share { justify-content: center; }
+.gl-presentation-share .small:empty { display: none; }
+
+.gl-card-tilt.award-card:not(.gl-card-flipped) {
+  transform: perspective(850px) rotateX(var(--gl-tilt-x)) rotateY(var(--gl-tilt-y)) translateY(-3px);
+}
+.gl-turn-award {
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  background: var(--gl-card);
+  border: 1px solid var(--gl-line);
+  border-radius: var(--gl-radius-xs);
+  color: var(--gl-accent-text);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.gl-turn-award:hover { background: var(--gl-rose); }
+.daesang .gl-turn-award {
+  color: var(--gl-gold-hi);
+  border-color: var(--gl-gold-lo);
+  background: var(--gl-stage);
+}
+.gl-card-back:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--gl-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gl-space-2);
+  background: var(--gl-card);
+  color: var(--gl-text);
+}
+.daesang .gl-card-back { background: var(--gl-ink-2); color: var(--gl-paper-light); }
+.daesang .gl-card-back h3 { color: var(--gl-gold-hi); }
+.gl-card-back :is(p, .eyebrow) { margin: 0; }
+.gl-card-back ul { margin: 0; padding-inline-start: var(--gl-space-5); }
+.gl-card-back .text-link { margin-top: auto; align-self: start; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .gl-intro::before { animation: gl-intro-left 480ms var(--gl-ease-io) 350ms both; }
+  .gl-intro::after { animation: gl-intro-right 480ms var(--gl-ease-io) 350ms both; }
+  .gl-intro > div { animation: gl-intro-star 720ms var(--gl-ease-out) both; }
+  .gl-route-arrival { animation: gl-route-in 320ms var(--gl-ease-out) both; }
+  .gl-reveal-dialog .gl-winner-content,
+  .gl-reveal-dialog .presentation-slide { position: relative; }
+  .gl-reveal-dialog :is(.gl-winner-content, .presentation-slide)::before,
+  .gl-reveal-dialog :is(.gl-winner-content, .presentation-slide)::after {
+    content: "";
+    position: absolute;
+    z-index: 6;
+    inset: 0 50% 0 0;
+    background: var(--gl-curtain);
+    animation: gl-intro-left 450ms var(--gl-ease-io) both;
+    pointer-events: none;
+  }
+  .gl-reveal-dialog :is(.gl-winner-content, .presentation-slide)::after {
+    inset: 0 0 0 50%;
+    animation-name: gl-intro-right;
+  }
+  .gl-winner-content, .gl-reveal-dialog .presentation-slide { overflow: hidden; }
+  @keyframes gl-intro-left { to { transform: translateX(-101%); opacity: 0; } }
+  @keyframes gl-intro-right { to { transform: translateX(101%); opacity: 0; } }
+  @keyframes gl-intro-star {
+    from { transform: scale(.6) rotate(-12deg); }
+    76% { transform: scale(1) rotate(0); opacity: 1; }
+    to { transform: scale(.87); opacity: 0; }
+  }
+  @keyframes gl-route-in { from { transform: translateY(11px); opacity: .35; } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gl-intro { display: none !important; }
+  .gl-gold-burst { display: none; }
+  .gl-card-tilt.award-card { transform: none; }
+}

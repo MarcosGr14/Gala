@@ -3,16 +3,20 @@ import "./css/global.css";
 import "./css/layout.css";
 import "./css/cards.css";
 import "./css/forms.css";
+import "./css/tokens.css";
+import "./css/siteShell.css";
+import "./css/components-v2.css";
+import "./css/archive-v2.css";
+import "./css/catalog-v2.css";
+import "./css/motion-v2.css";
+import "./css/admin-v2.css";
 import { cloudMode, db, unifiedMode } from "./data/db.js";
 import { loadSnapshot } from "./services/entityService.js";
 import { renderHome } from "./views/home.js";
-import { renderDirectory } from "./views/directory.js";
 import { renderGala } from "./views/gala.js";
-import { renderProfile } from "./views/profile.js";
-import { renderRecords } from "./views/records.js";
-import { renderCategories, renderCategoryProfile } from "./views/categories.js";
-import { renderAdmin } from "./views/admin.js";
-import { page, heading, empty } from "./components/ui.js";
+import { page, heading, empty, openAwardWinner, skeleton } from "./components/ui.js";
+import { galaIntro, installAwardTilt, routeCurtain, turnAwardCard } from "./components/motion.js";
+import { enhanceSiteShell } from "./components/siteShell.js";
 const app = document.querySelector("#app");
 app.innerHTML =
   '<a href="#view-container" class="skip-link">Skip to content</a><header class="site-header"><a class="brand" href="#home" aria-label="KPop Gala home"><span class="brand-mark">✦</span><span>KPOP GALA<small>HALL OF FAME</small></span></a><nav aria-label="Main navigation">' +
@@ -33,7 +37,21 @@ app.innerHTML =
     )
     .join("") +
   '</nav><span class="header-edition">EST. 2024</span></header><main id="view-container" tabindex="-1"></main><footer class="site-footer"><a class="brand" href="#home">✦ KPOP GALA</a><span>A living archive of unforgettable music.</span><span>2024 — PRESENT</span><a class="tmdb-attribution" href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer"><strong>TMDB</strong><small>This product uses the TMDB API but is not endorsed or certified by TMDB.</small></a></footer><div id="toasts" aria-live="polite"></div>';
+const shell = enhanceSiteShell(app);
+const guideRequested = shell && new URLSearchParams(location.search).get("styleguide") === "1";
+if (shell) {
+  document.querySelector("main").innerHTML = skeleton();
+  if (!guideRequested) galaIntro();
+  installAwardTilt();
+  document.addEventListener("click", (event) => {
+    const flip = event.target.closest("[data-turn-award]");
+    if (flip) return turnAwardCard(flip);
+    const trigger = event.target.closest("[data-show-winner]");
+    if (trigger) openAwardWinner(trigger);
+  });
+}
 let request = 0;
+let renderedHash;
 let canEdit = !unifiedMode;
 let publicData;
 let publicError;
@@ -55,16 +73,37 @@ async function navigate() {
     const data = canEdit ? await loadSnapshot() : publicData;
     if (current !== request) return;
     let view;
-    if (route === "home") view = renderHome(data);
-    else if (["artists", "groups", "actors", "dramas"].includes(route))
+    const showGuide = guideRequested && !location.hash;
+    if (showGuide) {
+      const { renderStyleguide } = await import("./components/styleguide.js");
+      if (current !== request) return;
+      view = renderStyleguide(data);
+    } else if (route === "home") view = renderHome(data);
+    else if (["artists", "groups", "actors", "dramas"].includes(route)) {
+      const { renderDirectory } = await import("./views/directory.js");
+      if (current !== request) return;
       view = renderDirectory(({ groups: "group", actors: "actors", dramas: "drama" })[route] || "idol", data);
-    else if (route === "categories") view = renderCategories(data);
-    else if (route === "category") view = renderCategoryProfile(part, data);
-    else if (route === "gala") view = renderGala(data, part);
-    else if (route === "profile") view = renderProfile(part, id, data, canEdit);
-    else if (route === "records") view = renderRecords(data);
-    else if (route === "admin") view = canEdit ? renderAdmin(data) : publicGala.renderGalaLogin();
-    else
+    } else if (route === "categories" || route === "category") {
+      const { renderCategories, renderCategoryProfile } = await import("./views/categories.js");
+      if (current !== request) return;
+      view = route === "categories" ? renderCategories(data) : renderCategoryProfile(part, data);
+    } else if (route === "gala") view = renderGala(data, part);
+    else if (route === "profile") {
+      const { renderProfile } = await import("./views/profile.js");
+      if (current !== request) return;
+      view = renderProfile(part, id, data, canEdit);
+    } else if (route === "records") {
+      const { renderRecords } = await import("./views/records.js");
+      if (current !== request) return;
+      view = renderRecords(data);
+    } else if (route === "admin") {
+      if (!canEdit) view = publicGala.renderGalaLogin();
+      else {
+        const { renderAdmin } = await import("./views/admin.js");
+        if (current !== request) return;
+        view = renderAdmin(data);
+      }
+    } else
       view = page(
         heading("ARCHIVE", "Page not found.") +
           empty(
@@ -77,12 +116,17 @@ async function navigate() {
     if (view.restoreState) view.restoreState();
     else window.scrollTo(0, 0);
     document.querySelectorAll("[data-route]").forEach((link) => {
-      if (link.dataset.route === route)
+      if (!showGuide && link.dataset.route === route)
         link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     });
+    shell?.updateNav();
+    if (shell && !showGuide) {
+      if (renderedHash !== undefined && renderedHash !== location.hash && route !== "admin") routeCurtain(view);
+      renderedHash = location.hash;
+    }
     document.title =
-      (route === "home"
+      (showGuide ? "Components" : route === "home"
         ? "Hall of Fame"
         : route.charAt(0).toUpperCase() + route.slice(1)) + " · KPop Gala";
   } catch (error) {
@@ -149,6 +193,7 @@ async function start() {
     status.setAttribute("role", "status");
     status.textContent = "Loading cloud archive…";
     document.querySelector("main").before(status);
+    shell?.attachStatus(status);
     const { startCloudSync } = await import("./services/cloudSync.js");
     await startCloudSync(db, status);
     if (unifiedMode) {
@@ -159,7 +204,7 @@ async function start() {
       logout.onclick = () => publicGala.signOutOfGala().catch((error) => {
         logout.textContent = error.message;
       });
-      document.querySelector(".site-header nav").append(logout);
+      (shell?.accountLinks || document.querySelector(".site-header nav")).append(logout);
     }
   }
   return navigate();

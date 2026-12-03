@@ -18,6 +18,23 @@ const labelFor = (category) => category.displayName || category.name || "Untitle
 const eligible = (category) =>
   category.active !== false && !category.archivedAt;
 
+const structureLabels = {
+  single: "One winner",
+  pair: "Two winners",
+  multiple: "Multiple winners",
+  maleFemale: "Male and female slots",
+  userGenderSlots: "Custom gender slots",
+};
+
+function categoryRules(category) {
+  const typeLabels = { mixedEntity: "Mixed", idol: "Artist", group: "Group", musicVideo: "Music video" };
+  return [
+    category.winnerPersonType || typeLabels[category.winnerType] || category.winnerType || "Mixed",
+    structureLabels[category.winnerStructure],
+    category.genderRestriction ? category.genderRestriction + " category" : null,
+  ].filter(Boolean).join(" · ");
+}
+
 function categorySummary(category, data, index) {
   const results = data.awardResults.filter((award) => award.categoryId === category.id);
   const wins = new Map();
@@ -37,6 +54,7 @@ function categorySummary(category, data, index) {
 }
 
 export function renderCategories(data) {
+  const v2 = document.documentElement.dataset.glVersion === "v2";
   const index = createIndex(data);
   const categories = data.categories.filter(eligible);
   const root = page(
@@ -46,6 +64,7 @@ export function renderCategories(data) {
       "Explore every award, its past winners, and the records they built.",
     ) +
       '<div class="toolbar category-filters"><label class="search-label">Search categories<input data-category-search type="search" placeholder="Find a category or winner…" aria-label="Search categories"></label><label>Family<select data-family-filter><option value="">All families</option></select></label><label>Tier<select data-tier-filter><option value="">All awards</option><option value="daesang">Daesang</option><option value="regular">Regular</option></select></label><label>Sort<select data-category-sort><option value="name">Name A–Z</option><option value="name-desc">Name Z–A</option><option value="frequency">Most results</option><option value="family">Family</option></select></label><span class="small" data-category-count></span></div><div class="category-grid" data-category-results></div>',
+    v2 ? "gl-categories" : "",
   );
   const familySelect = root.querySelector("[data-family-filter]");
   [...new Set(categories.map((category) => category.family).filter(Boolean))]
@@ -79,7 +98,10 @@ export function renderCategories(data) {
     root.querySelector("[data-category-results]").innerHTML = rows.length
       ? rows.map(({ category, summary }) => {
           const leader = summary.leader && resolveFromIndex(summary.leader.type, summary.leader.id, index);
-          return `<a class="category-card" href="${categoryHref(category)}"><div class="category-card-top"><span class="badge ${category.tier === "daesang" ? "category-daesang" : ""}">${category.tier === "daesang" ? "✦ DAESANG" : e(category.family || "AWARD")}</span><span class="category-card-count">${summary.results.length} ${summary.results.length === 1 ? "result" : "results"}</span></div><h2>${e(labelFor(category))}</h2><p>${e(category.description || `${category.winnerType || "Mixed"} · ${category.genderRestriction || "All eligible artists"}`)}</p><span class="category-card-leader">${leader ? `Most wins · ${e(leader.name)} (${summary.leader.count})` : "No winners recorded yet"}</span><span class="text-link">View category history ↗</span></a>`;
+          const seasons = v2 ? new Set(summary.results.map((result) => result.seasonId)).size : 0;
+          const tier = category.tier === "daesang" ? " gl-category-honor" : "";
+          const rules = v2 ? `<p class="gl-category-rules">${e(categoryRules(category))}</p>` : "";
+          return `<a class="category-card${v2 ? tier : ""}" href="${categoryHref(category)}"><div class="category-card-top"><span class="badge ${category.tier === "daesang" ? "category-daesang" : ""}">${category.tier === "daesang" ? "✦ DAESANG" : e(category.family || "AWARD")}</span><span class="category-card-count">${v2 ? seasons + (seasons === 1 ? " season" : " seasons") : summary.results.length + (summary.results.length === 1 ? " result" : " results")}</span></div><h2>${e(labelFor(category))}</h2>${rules}${category.description || !v2 ? `<p>${e(category.description || `${category.winnerType || "Mixed"} · ${category.genderRestriction || "All eligible artists"}`)}</p>` : ""}<span class="category-card-leader">${leader ? `Most wins · ${e(leader.name)} (${summary.leader.count})` : "No winners recorded yet"}</span><span class="text-link">View category history ↗</span></a>`;
         }).join("")
       : empty("No categories found.", "Adjust the filters or search for another category or winner.");
   };
@@ -90,6 +112,7 @@ export function renderCategories(data) {
 }
 
 export function renderCategoryProfile(id, data) {
+  const v2 = document.documentElement.dataset.glVersion === "v2";
   const category = data.categories.find((row) => row.id === id);
   if (!category) return page(heading("AWARD ARCHIVE", "Category not found.") + empty("This category is unavailable."));
   const index = createIndex(data);
@@ -105,7 +128,8 @@ export function renderCategoryProfile(id, data) {
   const history = results.map((row) => populateAward(row, index))
     .sort((a, b) => (b.year || 0) - (a.year || 0) || a.categoryName.localeCompare(b.categoryName));
   const root = page(
-    `<a class="text-link" href="#categories">← All categories</a><header class="category-profile-heading"><div><p class="eyebrow">${category.tier === "daesang" ? "✦ DAESANG" : e(category.family || "AWARD")} · ${e(category.winnerType || "mixed")}</p><h1>${e(labelFor(category))}</h1><p class="lede">${e(category.description || "A record of every winner and season for this award.")}</p>${category.genderRestriction ? `<span class="badge">${e(category.genderRestriction)} category</span>` : ""}</div></header><div class="metrics">${metric(results.length, "Awards given")}${metric(wins.size, "Unique winners")}${metric(years.length, "Seasons with winners")}${metric(leaderName, "Most wins")}${metric(leader?.count || 0, "Wins by leader")}</div><div class="section-heading"><div><p class="eyebrow">ALL-TIME LEADERBOARD</p><h2>Most wins.</h2></div></div>${ranked.length ? `<div class="category-leaderboard">${ranked.slice(0, 10).map((winner, position) => `<a class="rank-row" href="#profile/${e(winner.entityType)}/${encodeURIComponent(winner.id)}"><span class="rank-number">${String(position + 1).padStart(2, "0")}</span><div class="rank-name"><span class="eyebrow">${e(winner.entityType)}</span><h3>${e(winner.name)}</h3></div><div class="rank-value"><strong>${winner.winCount}</strong><span>${winner.winCount === 1 ? "win" : "wins"}</span></div><span class="rank-arrow">↗</span></a>`).join("")}</div>` : empty("No winners yet.", "Winners will appear here when results are recorded.")}<div class="section-heading"><div><p class="eyebrow">SEASON BY SEASON</p><h2>Winner history.</h2></div></div><div class="toolbar"><label class="search-label">Search history<input type="search" data-history-search placeholder="Find a winner or slot…"></label><label>Season<select data-history-year><option value="">All seasons</option>${years.map((year) => `<option value="${year}">${year}</option>`).join("")}</select></label><label>Order<select data-history-order><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="winner">Winner A–Z</option></select></label></div><div class="card-grid" data-category-history></div>`,
+    `<a class="text-link" href="#categories">← All categories</a><header class="category-profile-heading"><div><p class="eyebrow">${category.tier === "daesang" ? "✦ DAESANG" : e(category.family || "AWARD")} · ${e(category.winnerType || "mixed")}</p><h1>${e(labelFor(category))}</h1><p class="lede">${e(category.description || "A record of every winner and season for this award.")}</p>${v2 ? `<p class="gl-category-rules">${e(categoryRules(category))}</p>` : category.genderRestriction ? `<span class="badge">${e(category.genderRestriction)} category</span>` : ""}</div></header><div class="metrics">${metric(results.length, "Awards given")}${metric(wins.size, "Unique winners")}${metric(years.length, "Seasons with winners")}${metric(leaderName, "Most wins")}${metric(leader?.count || 0, "Wins by leader")}</div><div class="section-heading"><div><p class="eyebrow">ALL-TIME LEADERBOARD</p><h2>Most wins.</h2></div></div>${ranked.length ? `<div class="category-leaderboard">${ranked.slice(0, 10).map((winner, position) => `<a class="rank-row" href="#profile/${e(winner.entityType)}/${encodeURIComponent(winner.id)}"><span class="rank-number">${String(position + 1).padStart(2, "0")}</span><div class="rank-name"><span class="eyebrow">${e(winner.entityType)}</span><h3>${e(winner.name)}</h3></div><div class="rank-value"><strong>${winner.winCount}</strong><span>${winner.winCount === 1 ? "win" : "wins"}</span></div><span class="rank-arrow">↗</span></a>`).join("")}</div>` : empty("No winners yet.", "Winners will appear here when results are recorded.")}<div class="section-heading"><div><p class="eyebrow">SEASON BY SEASON</p><h2>Winner history.</h2></div></div><div class="toolbar"><label class="search-label">Search history<input type="search" data-history-search placeholder="Find a winner or slot…"></label><label>Season<select data-history-year><option value="">All seasons</option>${years.map((year) => `<option value="${year}">${year}</option>`).join("")}</select></label><label>Order<select data-history-order><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="winner">Winner A–Z</option></select></label></div><div class="card-grid" data-category-history></div>`,
+    v2 ? "gl-category-detail" : "",
   );
   const renderHistory = () => {
     const query = root.querySelector("[data-history-search]").value.trim().toLocaleLowerCase();
