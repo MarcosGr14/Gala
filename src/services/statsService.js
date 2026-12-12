@@ -24,6 +24,6 @@ export async function getLeaderboardsData() {
       rows.filter((r) => r.entityType === "group"),
       "totalLegacyAwards",
     ),
-    daesangStats: rankEntities(rows, "directDaesangs"),
+    daesangStats: rankEntities(rows, "legacyDaesangs"),
   };
 }

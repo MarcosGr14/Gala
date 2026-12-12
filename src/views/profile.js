@@ -13,6 +13,7 @@ import {
   createIndex,
   resolveFromIndex,
   populateAward,
+  winnerRefs,
   loadSnapshot,
 } from "../services/entityService.js";
 import { entityStatistics } from "../services/statistics.js";
@@ -32,6 +33,7 @@ export function renderProfile(type, id, data, canEdit = true) {
         ),
     );
   const stats = entityStatistics(type, id, data, index);
+  const workWins = stats.directWins - stats.directEntityWins - stats.subunitAwards.length;
   const parentGroup = type === "group" ? index.groups.get(entity.parentGroupId) : null;
   const subunits = type === "group"
     ? data.groups.filter((group) => group.parentGroupId === id && group.type === "subunit")
@@ -104,6 +106,7 @@ export function renderProfile(type, id, data, canEdit = true) {
     ...new Map(
       stats.direct
         .filter((award) => !stats.subunitAwards.includes(award))
+        .filter((award) => winnerRefs(award).some(w => w.id === id && w.type === type))
         .flatMap((a) => populateAward(a, index).winners)
         .filter((w) => w.id !== id || w.entityType !== type)
         .filter((w) => w.entityType !== "group" || !subunits.some((unit) => unit.id === w.id))
@@ -148,14 +151,14 @@ export function renderProfile(type, id, data, canEdit = true) {
     </section>` : "";
   const portraitOptions = v2 ? { eager: true, priority: true, fit: type === "idol" ? entity.photoFit || "cover" : "contain" } : {};
   const root = page(`<a class="text-link" href="#${back}">← Back to the archive</a><header class="profile-header">${photo(entity, "", portraitOptions)}<div><p class="eyebrow">${e(entity.subtitle)} · ${e(entity.status || "ARCHIVE")}</p><h1>${e(entity.name)}</h1><button class="button secondary compact" data-edit-profile>Edit ${e(FORMS[type]?.label || type)}</button><p class="lede">${e(entity.description || entity.roles || "")}</p><p class="small">${entity.debutDate ? "DEBUT · " + e(entity.debutDate) : entity.releaseDate ? "RELEASED · " + e(entity.releaseDate) : ""}</p>${links ? `<div class="actions">${links}</div>` : ""}</div></header>
- <div class="metrics">${metric(type === "group" ? stats.totalLegacyAwards : stats.directWins, type === "group" ? "Legacy awards" : "Total awards")}${metric(stats.directEntityWins, "Direct wins")}${metric(stats.directDaesangs, type === "group" ? "Daesangs incl. subunits" : "Daesangs incl. songs & albums")}${type === "group" ? (subunits.length ? metric(stats.subunitAwards.length, "From subunits") : "") + metric(stats.associatedMemberWins, "Associated wins") + metric(stats.associatedDaesangs, "Associated Daesangs") + metric(stats.legacyDaesangs, "Legacy Daesangs") : ""}${metric(stats.winRate === null ? "—" : stats.winRate + "%", "Win rate")}${metric(stats.seasonsWon, "Seasons won")}${metric(stats.bestSeason, "Best season")}</div>
+ <div class="metrics">${metric(type === "group" ? stats.totalLegacyAwards : stats.directWins, type === "group" ? "Legacy awards" : "Total awards")}${metric(stats.directEntityWins, "Direct wins")}${workWins ? metric(workWins, "From works") : ""}${metric(stats.directDaesangs, type === "group" ? "Daesangs incl. subunits" : "Daesangs incl. credited works")}${type === "group" ? (subunits.length ? metric(stats.subunitAwards.length, "From subunits") : "") + metric(stats.associatedMemberWins, "Associated wins") + metric(stats.associatedDaesangs, "Associated Daesangs") + metric(stats.legacyDaesangs, "Legacy Daesangs") : ""}${metric(stats.winRate === null ? "—" : stats.winRate + "%", "Win rate")}${metric(stats.seasonsWon, "Seasons won")}${metric(stats.bestSeason, "Best season")}</div>
  ${parentGroup ? '<p>Subunit of <a class="text-link" href="' + entityHref({ ...parentGroup, entityType: "group" }) + '">' + e(parentGroup.name) + ' ↗</a></p>' : ""}
  ${dramaFacts.length ? '<p class="small">' + dramaFacts.map(e).join(" · ") + '</p>' : ""}
  <p class="small">Win rate is matched nominations divided by distinct recorded nominations. Best season uses ${type === "group" ? "Legacy" : "direct"} awards; tied seasons show the most recent year.</p>
  ${timelineMarkup}
- <div class="section-heading"><h2>Award history.</h2></div>${history(stats.direct)}
- ${stats.directDaesangs ? '<div class="section-heading"><h2>Daesang history.</h2></div>' + history(stats.direct.filter((a) => index.categories.get(a.categoryId)?.tier === "daesang")) : ""}
- ${type === "group" ? '<div class="section-heading"><h2>Member awards.</h2></div>' + history(stats.associated) : ""}
+ <div class="section-heading"><h2>Award history.</h2></div>${history(stats.legacy)}
+ ${stats.associated.length ? '<details class="panel"><summary>Member awards (' + stats.associated.length + ')</summary>' + history(stats.associated) + '</details>' : ""}
+ ${stats.legacyDaesangs ? '<div class="section-heading"><h2>Daesang history.</h2></div>' + history(stats.legacy.filter((a) => index.categories.get(a.categoryId)?.tier === "daesang")) : ""}
  ${type === "drama" ? '<div class="section-heading"><h2>Cast.</h2></div><div class="entity-grid">' + (entity.actorIds || []).map((actorId) => entityCard(resolveFromIndex("idol", actorId, index))).join("") + '</div><div class="section-heading"><h2>Directors.</h2></div><div class="entity-grid">' + (entity.directorIds || []).map((personId) => entityCard(resolveFromIndex("idol", personId, index))).join("") + '</div><div class="section-heading"><h2>Writers.</h2></div><div class="entity-grid">' + (entity.writerIds || []).map((personId) => entityCard(resolveFromIndex("idol", personId, index))).join("") + '</div><div class="section-heading"><h2>Production companies.</h2></div><div class="entity-grid">' + (entity.agencyIds || []).map((agencyId) => entityCard(resolveFromIndex("agency", agencyId, index))).join("") + '</div>' : ""}
  ${type === "idol" && entity.agencyIds?.length ? '<div class="section-heading"><h2>Representation.</h2></div><div class="entity-grid">' + entity.agencyIds.map((agencyId) => entityCard(resolveFromIndex("agency", agencyId, index))).join("") + '</div>' : ""}
  ${relatedArtists.length ? '<div class="section-heading member-section-heading"><h2>' + (type === "group" ? "Members." : "Groups.") + '</h2>' + (type === "group" ? '<label>Order<select data-member-sort aria-label="Order group members"><option value="name">Name A–Z</option><option value="birth-oldest">Oldest first</option><option value="birth-youngest">Youngest first</option><option value="gender">Gender</option><option value="joined">Start date</option><option value="role">Role</option></select></label>' : "") + '</div><div class="entity-grid" data-related-grid></div><details class="panel"><summary>Membership timeline</summary>' + memberships.map((m) => "<p>" + e(resolveFromIndex(type === "group" ? "idol" : "group", type === "group" ? m.idolId : m.groupId, index).name) + " · " + e(m.startDate || "Start unknown") + " → " + e(m.endDate || (["former", "formerMember"].includes(m.status) ? "End unknown" : "Present")) + " · " + e(m.role || "Member") + "</p>").join("") + "</details>" : ""}

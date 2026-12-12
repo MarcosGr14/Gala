@@ -22,14 +22,23 @@ const unique = (rows) => [
   ...new Map(rows.map((row) => [row.id, row])).values(),
 ];
 
-function creditsSubunit(ref, subunitIds, index) {
-  if (ref.type === "group") return subunitIds.has(ref.id);
-  if (!["song", "album", "musicVideo", "performance", "outfit", "documentary"].includes(ref.type)) return false;
-  const media = index[ENTITY_TABLES[ref.type]]?.get(ref.id);
-  if (!media) return false;
-  const song = index.songs?.get(media.songId);
-  return [media.groupId, ...(media.groupIds || []), ...(media.artistIds || []),
-    ...(song?.groupIds || []), ...(song?.artistIds || [])].some((id) => subunitIds.has(id));
+function artistCredits(work) {
+  return [work?.idolId, work?.groupId, ...(work?.groupIds || []), ...(work?.artistIds || [])]
+    .filter(Boolean);
+}
+
+function workCredits(ref, index) {
+  if (!["song", "album", "musicVideo", "performance", "outfit", "documentary"].includes(ref.type)) return [];
+  const work = index[ENTITY_TABLES[ref.type]]?.get(ref.id);
+  if (!work) return [];
+  const performers = artistCredits(work);
+  // A cover belongs to its performers, and an outfit to its named wearer.
+  if (performers.length || ref.type !== "musicVideo") return performers;
+  const song = index.songs?.get(work.songId);
+  if (song) return artistCredits(song);
+  return [...(index.songs?.values() || [])]
+    .filter(track => track.musicVideoId === ref.id)
+    .flatMap(artistCredits);
 }
 
 export function entityStatistics(type, id, data, index) {
@@ -47,14 +56,7 @@ export function entityStatistics(type, id, data, index) {
   );
   const mediaAwards = ["idol", "group"].includes(type)
     ? awards.filter((award) =>
-        winnerRefs(award).some((ref) => {
-          if (!["song", "album"].includes(ref.type)) return false;
-          const media = index[ref.type === "song" ? "songs" : "albums"]?.get(ref.id);
-          return (
-            media &&
-            [...(media.artistIds || []), ...(media.groupIds || [])].includes(id)
-          );
-        }),
+        winnerRefs(award).some((ref) => workCredits(ref, index).includes(id)),
       )
     : [];
   const subunitIds = new Set();
@@ -72,17 +74,15 @@ export function entityStatistics(type, id, data, index) {
       }
     }
   }
-  const ownIdsToCredit = type === "group" && index.groups.get(id)?.type === "subunit"
-    ? new Set([id])
-    : null;
-  const unitMediaAwards = ownIdsToCredit
-    ? awards.filter((award) => winnerRefs(award).some((ref) => creditsSubunit(ref, ownIdsToCredit, index)))
-    : [];
-  const ownAwards = unique([...directEntity, ...mediaAwards, ...unitMediaAwards]);
+  const ownAwards = unique([...directEntity, ...mediaAwards]);
   const ownIds = new Set(ownAwards.map((award) => award.id));
   const subunitAwards = subunitIds.size
     ? awards.filter((award) => !ownIds.has(award.id) &&
-        winnerRefs(award).some((ref) => creditsSubunit(ref, subunitIds, index)))
+        winnerRefs(award).some((ref) =>
+          ref.type === "group"
+            ? subunitIds.has(ref.id)
+            : workCredits(ref, index).some(artistId => subunitIds.has(artistId)),
+        ))
     : [];
   const direct = [...ownAwards, ...subunitAwards];
   const directIds = new Set(direct.map((a) => a.id));

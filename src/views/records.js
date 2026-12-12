@@ -4,18 +4,18 @@ import { rankEntities } from "../services/statistics.js";
 import { loadNearbyArchivePhotos } from "../components/archivePhotos.js";
 import { escapeHtml as e } from "../utils/helpers.js";
 const metrics = {
-  directWins: "Wins incl. songs & albums",
-  directDaesangs: "Daesangs incl. songs & albums",
+  directWins: "Wins incl. credited works",
+  directDaesangs: "Daesangs incl. credited works",
   totalLegacyAwards: "Group wins incl. members & subunits",
   allWins: "All wins · incl. members & subunits",
   associatedMemberWins: "Associated member wins",
   associatedDaesangs: "Associated Daesangs",
-  legacyDaesangs: "Legacy Daesangs",
+  legacyDaesangs: "All Daesangs",
   bestSeasonWins: "Best season",
   categoriesWon: "Categories won",
 };
 const featuredMetrics = [
-  ["allWins", "Wins"], ["directDaesangs", "Daesangs"], ["bestSeasonWins", "Best season"],
+  ["allWins", "Wins"], ["legacyDaesangs", "Daesangs"], ["bestSeasonWins", "Best season"],
 ];
 
 export function renderRecords(data) {
@@ -54,7 +54,6 @@ export function renderRecords(data) {
       "totalLegacyAwards",
       "associatedMemberWins",
       "associatedDaesangs",
-      "legacyDaesangs",
     ].includes(metric);
     const rows = rankEntities(
       stats.map((row) => {
@@ -94,7 +93,7 @@ export function renderRecords(data) {
     const seasonLabel = seasonId ? ` in ${data.seasons.find((season) => season.id === seasonId)?.year}` : " across all seasons";
     root.querySelector("[data-explainer]").textContent = groupOnly
       ? `Group records${seasonLabel} include eligible member awards and subunit wins, counted once per result. Ties share a rank.`
-      : `Artist records${seasonLabel} include awards won directly and through their songs or albums. Group totals also include subunit wins. Shared results count once for each winning artist. Ties share a rank.`;
+      : `Artist records${seasonLabel} include awards won directly and through credited works. Group totals include subunits and eligible member wins. Shared results count once for each winning artist. Ties share a rank.`;
     const featuredLabel = v2 ? featuredMetrics.find(([key]) => key === metric)?.[1] : null;
     const ties = new Map();
     let max = 1;

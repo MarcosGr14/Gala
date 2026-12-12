@@ -34,6 +34,32 @@ describe("Historical memberships", () => {
     ));
 });
 describe("Award result accounting", () => {
+  it("counts credited works once per performer without transferring cover or outfit credits", () => {
+    const data = fixture();
+    data.songs = [{ id: "track", artistIds: ["x"], musicVideoId: "video" }];
+    data.musicVideos = [{ id: "video" }];
+    data.performances = [
+      { id: "dance", artistIds: ["x"], groupIds: ["x"], songIds: ["track"] },
+      { id: "live", artistIds: ["x"], songIds: ["track"] },
+      { id: "cover", artistIds: ["a"], songIds: ["track"] },
+    ];
+    data.outfits = [{ id: "look", idolId: "b", songId: "track" }];
+    data.documentaries = [{ id: "film", groupIds: ["y"] }];
+    data.awardResults = [
+      ["song", "track"], ["performance", "dance"], ["performance", "live"],
+      ["musicVideo", "video"], ["performance", "cover"], ["outfit", "look"],
+      ["documentary", "film"],
+    ].map(([winnerType, id]) => ({
+      id, winnerType, winnerIds: [id], categoryId: "d", seasonId: "s26",
+    }));
+    const rows = buildStats(data);
+    const group = rows.find(row => row.id === "x");
+    expect(group.direct.map(row => row.id).sort()).toEqual(["dance", "live", "track", "video"]);
+    expect(group).toMatchObject({ directEntityWins: 0, totalLegacyAwards: 4, bestSeasonWins: 4, legacyDaesangs: 4 });
+    for (const id of ["a", "b", "y"]) {
+      expect(rows.find(row => row.id === id).directWins).toBe(1);
+    }
+  });
   it("shows a linked documentary win in both title profiles", () => {
     const data = fixture();
     data.dramas = [{ id: "show", format: "variety" }];

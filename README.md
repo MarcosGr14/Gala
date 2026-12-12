@@ -59,7 +59,7 @@ an empty archive. Keep the generated SQL private.
 - Undated current memberships retain legacy compatibility. Former memberships without an end date are excluded from associations until corrected.
 - Group totals include awards credited to their subunits, including directly linked music and other works. Legacy also includes eligible member results. Each result counts once per group, even when it names several of its subunits or the group itself.
 - Daesangs use the same direct / associated / union rules.
-- Song or album wins belong directly to the work. Creator credits are displayed as relationships; they do not silently become direct artist wins.
+- Artist totals include credited songs, albums, performances, documentaries, outfits and music videos. Videos without explicit credits use the linked song. Covers credit performers and outfits credit wearers. Direct wins count only named winners.
 - maleFemale and userGenderSlots store one result per slot. Pair and multiple structures store one shared result. Slot labels are editable on unused categories.
 - The default Bias slots are user1 and user2; customize their identifiers in Categories before registering results.
 - Win rate is matched winning nominations divided by distinct recorded nominations (season/category/slot), not all wins divided by an incomplete nomination list.
